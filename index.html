@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFF8F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Mission: Birthday Escape 🎂 Hin Hin 2.0 生日秘密探險手冊</title>
+  <meta name="description" content="Cute Cute Mui 專為 Hin Hin 2.0 製作嘅兩日一夜秘密生日探險手冊 — 18 個魔鬼的計謀式解謎與小遊戲、盲盒交通導航、全自動 GPS 追蹤！" />
+  <style>
+    :root {
+      --bg-paper:#FFF8F0; --bg-warm:#FFF1E4; --card:#FFFFFF; --card-soft:#FFFDF9;
+      --ink:#3A2A24; --ink-soft:#6F594F; --ink-muted:#9C857A;
+      --border:#EEDCCE; --border-strong:#DFC3AE;
+      --coral:#F26B7A; --coral-deep:#D94E60; --coral-soft:#FFE8EB;
+      --mint:#43A685; --mint-deep:#2E8568; --mint-soft:#E4F7F0;
+      --gold:#E69B2E; --gold-deep:#BD7613; --gold-soft:#FFF3D6;
+      --sky:#5A9BD5; --sky-soft:#E8F3FC; --berry:#9D6BC7; --berry-soft:#F4ECFB;
+      --shadow-sm:0 4px 12px rgba(105,65,42,.07);
+      --shadow-md:0 10px 28px rgba(105,65,42,.11);
+      --shadow-polaroid:0 12px 24px rgba(84,52,34,.13);
+      --radius-lg:22px; --radius-md:16px;
+      --font-sans:'PingFang HK','Hiragino Maru Gothic ProN','Noto Sans TC','Quicksand',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#FFF5EA 0%,#FFF9F2 42%,#FFF3EA 100%);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.6;min-height:100%;}
+    body{padding-bottom:96px;overflow-x:hidden;}
+    #confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+    .app-shell{max-width:520px;margin:0 auto;padding:12px 14px 28px;position:relative;}
+    .bunting{display:flex;justify-content:center;gap:6px;margin-bottom:8px;user-select:none;}
+    .bunting span{width:24px;height:15px;display:inline-block;clip-path:polygon(0 0,100% 0,50% 100%);opacity:.85;}
+    .topbar{position:sticky;top:8px;z-index:50;background:rgba(255,253,249,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid var(--border);border-radius:18px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:var(--shadow-sm);margin-bottom:12px;}
+    .brand-mini{display:flex;align-items:center;gap:8px;min-width:0;}
+    .brand-icon{width:35px;height:35px;border-radius:11px;background:var(--coral-soft);border:1.5px solid #FBC4CB;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+    .brand-title{font-size:13px;font-weight:900;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .brand-sub{font-size:11px;color:var(--ink-muted);font-weight:700;display:flex;align-items:center;gap:5px;}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#C7B8B0;display:inline-block;flex-shrink:0;}
+    .live-dot.on{background:#34C759;box-shadow:0 0 0 3px rgba(52,199,89,.22);}
+    .top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .piece-pill{display:inline-flex;align-items:center;gap:4px;background:var(--gold-soft);border:1.5px solid #F2CD85;color:var(--gold-deep);font-weight:900;font-size:13px;padding:6px 10px;border-radius:999px;cursor:pointer;}
+    .gm-trigger{background:var(--coral-soft);border:1.5px solid #F8C2C9;color:var(--coral-deep);border-radius:12px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px;}
+    .gm-trigger.active{background:var(--coral);color:#FFF;border-color:var(--coral-deep);}
+    .gps-auto-bar{background:linear-gradient(135deg,#E7F8F1 0%,#FFF6E3 100%);border:1.8px solid #9ADAC3;border-radius:15px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .gm-ribbon{background:linear-gradient(135deg,#FFE4EA 0%,#FFF2D8 100%);border:1.5px dashed var(--coral);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:12px;display:none;}
+    .gm-ribbon.visible{display:block;}
+    .gm-ribbon-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;font-weight:800;color:var(--coral-deep);}
+    .gm-quick-row{display:flex;flex-wrap:wrap;gap:6px;}
+    .love-banner{background:linear-gradient(135deg,#FFEDF0 0%,#FFF6E0 100%);border:2px solid var(--coral);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm);display:none;animation:popIn .35s ease;}
+    .love-banner.visible{display:flex;align-items:flex-start;gap:10px;}
+    .hero-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius-lg);padding:18px 16px 16px;position:relative;box-shadow:var(--shadow-md);margin-bottom:14px;text-align:center;}
+    .washi-tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:112px;height:21px;background:repeating-linear-gradient(-45deg,rgba(242,107,122,.35),rgba(242,107,122,.35) 8px,rgba(255,221,165,.55) 8px,rgba(255,221,165,.55) 16px);border-radius:4px;box-shadow:0 2px 6px rgba(120,72,48,.08);}
+    .washi-mint{background:repeating-linear-gradient(-45deg,rgba(67,166,133,.32),rgba(67,166,133,.32) 8px,rgba(255,236,185,.55) 8px,rgba(255,236,185,.55) 16px);}
+    .hero-h1{margin:4px 0 5px;font-size:21px;font-weight:900;color:var(--ink);line-height:1.3;}
+    .hero-sub{margin:0 0 10px;font-size:13px;color:var(--ink-soft);}
+    .stamp-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--border);}
+    .stamp-node{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 2px;border-radius:11px;}
+    .stamp-circle{width:36px;height:36px;border-radius:50%;border:2px dashed var(--border-strong);background:var(--bg-paper);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink-muted);transition:all .25s ease;}
+    .stamp-node.current .stamp-circle{border:2.5px solid var(--coral);background:var(--coral-soft);color:var(--coral-deep);box-shadow:0 0 0 4px rgba(242,107,122,.16);}
+    .stamp-node.done .stamp-circle{border:2px solid var(--mint);background:var(--mint-soft);color:var(--mint-deep);transform:rotate(-8deg);}
+    .stamp-node.locked{opacity:.52;}
+    .stamp-label{font-size:10.5px;font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.15;}
+    .journal-card{background:var(--card);border:1.8px solid var(--border);border-radius:var(--radius-lg);padding:17px 15px;margin-bottom:14px;box-shadow:var(--shadow-sm);position:relative;}
+    .journal-card.dashed{border-style:dashed;background:var(--card-soft);}
+    .card-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--coral-soft);color:var(--coral-deep);margin-bottom:8px;}
+    .card-tag.mint{background:var(--mint-soft);color:var(--mint-deep);}
+    .card-tag.gold{background:var(--gold-soft);color:var(--gold-deep);}
+    .card-tag.sky{background:var(--sky-soft);color:#2B6CA3;}
+    .card-tag.berry{background:var(--berry-soft);color:#6B3E91;}
+    .stage-title{margin:0 0 6px;font-size:18.5px;font-weight:900;color:var(--ink);line-height:1.3;}
+    .stage-story{margin:0 0 13px;font-size:13.5px;color:var(--ink-soft);}
+    .transit-box{background:#FFF9EE;border:1.5px solid #F1D8AD;border-radius:var(--radius-md);padding:12px 13px;margin-bottom:13px;}
+    .transit-title{font-size:13px;font-weight:900;color:var(--gold-deep);margin:0 0 7px;display:flex;align-items:center;gap:6px;}
+    .transit-steps{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);}
+    .transit-steps li{margin-bottom:5px;}
+    .transit-steps li:last-child{margin-bottom:0;}
+    .no-taxi-note{margin-top:8px;padding-top:7px;border-top:1px dashed #EBD0A0;font-size:12px;color:var(--ink-soft);font-weight:700;}
+    /* 3-Game Sub-stepper */
+    .game-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0;}
+    .game-pill{border:1.8px solid var(--border);background:#FFFDF9;border-radius:13px;padding:8px 6px;font-family:inherit;font-size:12px;font-weight:800;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s ease;}
+    .game-pill.active{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-deep);box-shadow:0 4px 10px rgba(242,107,122,.16);}
+    .game-pill.cleared{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-deep);}
+    /* Radar */
+    .radar-panel{background:linear-gradient(180deg,#FFFBF6 0%,#FFF2EA 100%);border:1.8px solid #F3D1C2;border-radius:var(--radius-md);padding:14px 13px;margin-bottom:13px;text-align:center;}
+    .radar-dial-wrap{position:relative;width:154px;height:154px;margin:6px auto 10px;}
+    .radar-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(242,107,122,.35);background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,232,235,.45) 70%,rgba(255,232,235,.12) 100%);}
+    .radar-ring.r2{inset:20px;border-style:solid;border-width:1.5px;border-color:rgba(242,107,122,.25);}
+    .radar-ring.r3{inset:42px;border-style:dotted;border-color:rgba(67,166,133,.4);}
+    .radar-pulse{position:absolute;inset:12px;border-radius:50%;border:2px solid var(--coral);opacity:0;animation:radarPulse 2.4s infinite;}
+    .radar-arrow-box{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.22,1,.36,1);}
+    .radar-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#FFF;border:2px solid var(--coral);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 10px rgba(242,107,122,.2);}
+    .radar-dist{font-size:23px;font-weight:900;color:var(--ink);margin:2px 0;font-variant-numeric:tabular-nums;}
+    .radar-heat{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#FFF;border:1.5px solid var(--border);color:var(--ink-soft);margin-bottom:9px;}
+    .radar-heat.hot{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-deep);}
+    .radar-heat.arrived{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep);}
+    .radar-meta{font-size:11.5px;color:var(--ink-muted);margin-top:6px;}
+    /* Buttons & Inputs */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:14px;padding:10px 15px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .14s ease;text-decoration:none;}
+    .btn:active{transform:scale(.96);}
+    .btn:disabled{opacity:.48;cursor:not-allowed;transform:none;}
+    .btn-primary{background:linear-gradient(135deg,#F57382 0%,#E65567 100%);color:#FFF;box-shadow:0 6px 14px rgba(230,85,103,.24);}
+    .btn-mint{background:linear-gradient(135deg,#4AB692 0%,#339474 100%);color:#FFF;box-shadow:0 6px 14px rgba(51,148,116,.22);}
+    .btn-gold{background:linear-gradient(135deg,#F1AE42 0%,#DA8B1F 100%);color:#FFF;box-shadow:0 6px 14px rgba(218,139,31,.22);}
+    .btn-soft{background:var(--bg-warm);color:var(--ink);border:1.5px solid var(--border-strong);}
+    .btn-sm{padding:7px 11px;font-size:12px;border-radius:10px;}
+    .btn-full{width:100%;}
+    .input-row{display:flex;gap:8px;margin-top:10px;}
+    .text-input{flex:1;min-width:0;background:#FFF;border:1.8px solid var(--border-strong);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);outline:none;}
+    .text-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(242,107,122,.14);}
+    /* Puzzle Components */
+    .puzzle-box{background:#FFFDFB;border:2px solid #EBD7C7;border-radius:var(--radius-md);padding:14px 13px;margin-bottom:13px;}
+    .puzzle-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+    .puzzle-badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#3A2A24;color:#FFE7A8;}
+    .puzzle-reward{font-size:12px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);padding:3px 9px;border-radius:999px;}
+    .puzzle-solved-banner{background:var(--mint-soft);border:1.5px solid var(--mint);color:var(--mint-deep);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;}
+    .eq-board{background:#FFF7EB;border:1.5px dashed #E5C79B;border-radius:14px;padding:11px;margin:9px 0 11px;font-weight:800;font-size:15.5px;display:flex;flex-direction:column;gap:6px;text-align:center;}
+    .eq-final{background:#FFF;border:2px solid var(--coral);border-radius:10px;padding:7px;color:var(--coral-deep);font-size:16px;}
+    .clue-list{background:#FDF7F2;border-radius:12px;padding:10px 12px;margin:9px 0;font-size:13px;border:1px solid var(--border);}
+    .clue-list div{margin-bottom:4px;}
+    .clue-list div:last-child{margin-bottom:0;}
+    .feedback-msg{margin-top:8px;font-size:13px;font-weight:700;padding:8px 11px;border-radius:10px;display:none;}
+    .feedback-msg.error{display:block;background:#FFECEE;color:#B73242;border:1px solid #F7B5BE;}
+    .feedback-msg.hint{display:block;background:var(--gold-soft);color:#8A5306;border:1px solid #F0CB85;}
+    .feedback-msg.ok{display:block;background:var(--mint-soft);color:var(--mint-deep);border:1px solid #96DEC4;}
+    /* Interactive mini-game grids */
+    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;}
+    .mem-card{aspect-ratio:1;border-radius:14px;border:2px solid var(--border-strong);background:linear-gradient(145deg,#FFE9EE,#FFF4DC);font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease;}
+    .mem-card:active{transform:scale(.92);}
+    .mem-card.open{background:#FFF;border-color:var(--coral);}
+    .mem-card.matched{background:var(--mint-soft);border-color:var(--mint);}
+    .slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;}
+    .slot-box{background:#FFF;border:2px dashed var(--border-strong);border-radius:13px;padding:9px 7px;text-align:center;cursor:pointer;min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;}
+    .slot-box.selected{border-color:var(--coral);border-style:solid;background:var(--coral-soft);}
+    .slot-box.filled{border-style:solid;border-color:var(--mint);background:#F5FCF9;}
+    .song-pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+    .song-chip{background:#FFF;border:1.8px solid var(--border-strong);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;}
+    .song-chip.used{opacity:.38;}
+    .quiz-opt{display:block;width:100%;text-align:left;background:#FFF;border:1.8px solid var(--border-strong);border-radius:12px;padding:10px 12px;margin-bottom:7px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer;}
+    .quiz-opt:active{transform:scale(.98);}
+    .candle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:240px;margin:10px auto;}
+    .candle-cell{aspect-ratio:1;border-radius:15px;border:2px solid var(--border-strong);background:#F4EAE1;display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer;user-select:none;}
+    .candle-cell.lit{background:linear-gradient(145deg,#FFF3CE 0%,#FFE0E6 100%);border-color:var(--coral);box-shadow:0 5px 12px rgba(242,107,122,.22);}
+    .mm-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;}
+    .mm-slot{height:52px;border-radius:13px;border:2px dashed var(--border-strong);background:#FFF;display:flex;align-items:center;justify-content:center;font-size:25px;cursor:pointer;}
+    .mm-slot.filled{border-style:solid;border-color:var(--gold);background:#FFFBF0;}
+    .mm-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px;}
+    .mm-item{height:42px;border-radius:11px;border:1.5px solid var(--border);background:#FFF;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+    .mm-history{display:flex;flex-direction:column;gap:5px;margin-top:9px;max-height:185px;overflow-y:auto;}
+    .mm-row{display:flex;align-items:center;justify-content:space-between;background:#FDF7F2;border:1px solid var(--border);border-radius:9px;padding:5px 10px;font-size:13px;}
+    .magic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:236px;margin:10px auto;}
+    .magic-cell{height:64px;border-radius:14px;border:2px solid var(--border);background:#FFF7EC;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--ink);}
+    .magic-input{width:100%;height:100%;border:2px solid var(--coral);border-radius:12px;text-align:center;font-size:22px;font-weight:900;font-family:inherit;color:var(--coral-deep);background:#FFF;outline:none;}
+    .hotpot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;}
+    .hp-item{background:#FFF;border:2px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13.5px;}
+    .hp-item.picked{background:#FFF0F2;border-color:var(--coral);color:var(--coral-deep);}
+    .ramen-stage{background:linear-gradient(180deg,#FFF8E6,#FFECEF);border:2px dashed var(--gold);border-radius:16px;padding:16px 12px;text-align:center;margin:10px 0;}
+    .ramen-clock{font-size:34px;font-weight:900;color:var(--coral-deep);font-variant-numeric:tabular-nums;margin:4px 0;}
+    .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:246px;margin:10px auto;}
+    .path-cell{aspect-ratio:1;border-radius:14px;border:2px solid var(--border);background:#FFF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:900;cursor:pointer;position:relative;}
+    .path-cell.visited{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep);}
+    .path-cell.head{background:var(--coral);border-color:var(--coral-deep);color:#FFF;transform:scale(1.04);}
+    .path-cell.avail{border-style:dashed;border-color:var(--coral);background:#FFF5F6;}
+    .box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0;}
+    .gift-box{border-radius:15px;padding:11px;border:2px solid var(--border);background:#FFF;text-align:left;cursor:pointer;}
+    .gift-box.pink{background:#FFF2F4;border-color:#F8C2CA;} .gift-box.mint{background:#EEFAF5;border-color:#B2E4D2;}
+    .gift-box.cream{background:#FFF9E6;border-color:#F2D89B;} .gift-box.sky{background:#EEF6FD;border-color:#B8D8F5;}
+    .gift-box-title{font-size:13px;font-weight:900;margin-bottom:3px;}
+    .gift-box-quote{font-size:12.5px;color:var(--ink-soft);line-height:1.4;}
+    /* Polaroid, Envelope, Reveal, Vault */
+    .polaroid{background:#FFF;padding:10px 10px 15px;border-radius:8px;box-shadow:var(--shadow-polaroid);border:1px solid #EFE4D8;transform:rotate(-1.2deg);margin:14px auto;max-width:300px;text-align:center;}
+    .polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;background:#F6ECE2;}
+    .polaroid-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;background:linear-gradient(135deg,#FFF0F2 0%,#FFF7E4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink-soft);font-size:13px;font-weight:700;border:1.5px dashed #E7C7BA;}
+    .polaroid-caption{margin-top:9px;font-size:13px;font-weight:800;color:var(--ink);}
+    .reveal-card{background:linear-gradient(160deg,#FFF2F4 0%,#FFF9EC 55%,#EEFAF5 100%);border:2.5px solid var(--coral);border-radius:var(--radius-lg);padding:18px 15px;text-align:center;margin:10px 0;box-shadow:var(--shadow-md);animation:popIn .45s ease;}
+    .reveal-big{font-size:21px;font-weight:900;color:var(--coral-deep);margin:5px 0;}
+    .envelope-seal{background:linear-gradient(155deg,#FFEBF0 0%,#FFF7E4 100%);border:2.5px dashed var(--coral);border-radius:20px;padding:24px 16px;text-align:center;cursor:pointer;margin:10px 0;}
+    .wax-btn{width:66px;height:66px;border-radius:50%;background:linear-gradient(145deg,#F57382,#D94E60);color:#FFF;font-size:27px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(217,78,96,.32);margin-bottom:9px;animation:flameFlicker 1.8s infinite ease-in-out;}
+    .check-list{display:flex;flex-direction:column;gap:7px;margin:9px 0 12px;}
+    .check-item{display:flex;align-items:center;gap:9px;background:#FFFDF9;border:1.5px solid var(--border);border-radius:11px;padding:8px 11px;cursor:pointer;font-size:13.5px;font-weight:700;}
+    .check-item.checked{background:var(--mint-soft);border-color:#9DDAC4;color:var(--mint-deep);text-decoration:line-through;}
+    .countdown-box{background:linear-gradient(135deg,#FFF5E2 0%,#FFEBEF 100%);border:1.8px solid #F2C9A2;border-radius:var(--radius-md);padding:13px;text-align:center;margin-bottom:12px;}
+    .countdown-time{font-size:27px;font-weight:900;color:var(--coral-deep);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+    .spinner-display{background:#FFF;border:2px dashed var(--gold);border-radius:15px;padding:14px 11px;text-align:center;margin:9px 0;min-height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+    .vault-card{background:#FFF;border:1.8px solid var(--border);border-radius:var(--radius-md);padding:13px;margin-bottom:11px;display:flex;flex-direction:column;gap:7px;}
+    .vault-card.redeemed{background:var(--mint-soft);border-color:var(--mint);}
+    .vault-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+    .vault-cost{background:var(--gold-soft);color:var(--gold-deep);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid #F0CB85;}
+    .progress-bar{height:8px;background:#F4E7DA;border-radius:999px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#F58592,#E9A33A);border-radius:999px;transition:width .35s ease;}
+    /* Live Monitor Route Map */
+    .route-track{display:flex;align-items:center;justify-content:space-between;background:#FFF;border:1.5px solid #BEE5D6;border-radius:14px;padding:12px 10px;margin:10px 0;position:relative;}
+    .route-track::before{content:'';position:absolute;left:20px;right:20px;top:24px;height:3px;background:#D7EFE5;z-index:0;}
+    .rt-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--ink-muted);}
+    .rt-dot{width:24px;height:24px;border-radius:50%;background:#FFF;border:2px solid #B5DFCE;display:flex;align-items:center;justify-content:center;font-size:12px;}
+    .rt-node.active .rt-dot{background:var(--coral);border-color:var(--coral-deep);color:#FFF;transform:scale(1.18);box-shadow:0 0 0 4px rgba(242,107,122,.2);}
+    .rt-node.done .rt-dot{background:var(--mint);border-color:var(--mint-deep);color:#FFF;}
+    .feed-list{max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:11.5px;color:var(--ink-soft);}
+    /* Nav & Modals */
+    .bottom-nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;background:rgba(255,253,249,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.8px solid var(--border);border-radius:20px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 10px 26px rgba(84,52,34,.14);z-index:60;}
+    .nav-btn{border:none;background:transparent;border-radius:14px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;font-size:11px;font-weight:800;color:var(--ink-muted);cursor:pointer;}
+    .nav-btn .ico{font-size:18px;line-height:1.1;}
+    .nav-btn.active{background:var(--coral-soft);color:var(--coral-deep);}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(58,42,36,.52);backdrop-filter:blur(4px);z-index:120;display:none;align-items:flex-end;justify-content:center;padding:12px;}
+    .modal-backdrop.open{display:flex;}
+    .modal-sheet{background:var(--bg-paper);border:2px solid var(--border);border-radius:24px;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;padding:16px 15px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:slideUp .25s ease;}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:9px;border-bottom:1.5px dashed var(--border);}
+    details.subtle-box{background:#FAF3EC;border:1px solid var(--border);border-radius:12px;padding:8px 11px;margin-top:9px;font-size:12.5px;}
+    details.subtle-box summary{font-weight:800;color:var(--ink-soft);cursor:pointer;}
+    .gm-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;}
+    .gm-tab{border:1.5px solid var(--border);background:#FFF;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:var(--ink-soft);cursor:pointer;white-space:nowrap;}
+    .gm-tab.active{background:var(--coral);color:#FFF;border-color:var(--coral-deep);}
+    .stat-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0;}
+    .stat-mini{background:#FFF;border:1.5px solid var(--border);border-radius:12px;padding:8px;text-align:center;}
+    .stat-mini .val{font-size:17px;font-weight:900;color:var(--ink);}
+    .stat-mini .lbl{font-size:11px;color:var(--ink-muted);font-weight:700;}
+    .toast-bar{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-16px);background:#3A2A24;color:#FFF8F0;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(58,42,36,.28);z-index:200;opacity:0;pointer-events:none;transition:all .25s ease;max-width:90vw;text-align:center;}
+    .toast-bar.show{opacity:1;transform:translateX(-50%) translateY(0);}
+    .dialog-card{background:var(--bg-paper);border:2px solid var(--border);border-radius:22px;width:100%;max-width:360px;padding:18px 16px;box-shadow:0 20px 44px rgba(0,0,0,.25);animation:popIn .2s ease;}
+    .hidden{display:none !important;}
+    @keyframes radarPulse{0%{transform:scale(.45);opacity:.7}100%{transform:scale(1.05);opacity:0}}
+    @keyframes popIn{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+    @keyframes slideUp{0%{transform:translateY(24px);opacity:0}100%{transform:translateY(0);opacity:1}}
+    @keyframes flameFlicker{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.14) translateY(-1px)}}
+    .candle-flame{transform-origin:center bottom;animation:flameFlicker 1.2s infinite ease-in-out;}
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="app-shell">
+    <div class="bunting" aria-hidden="true">
+      <span style="background:#F26B7A"></span><span style="background:#F5BD57"></span><span style="background:#65C4A2"></span>
+      <span style="background:#7FB4E8"></span><span style="background:#F26B7A"></span><span style="background:#F5BD57"></span>
+      <span style="background:#65C4A2"></span><span style="background:#B48BE0"></span><span style="background:#F26B7A"></span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand-mini">
+        <div class="brand-icon" aria-hidden="true">🎂</div>
+        <div style="min-width:0">
+          <div class="brand-title">Mission: Birthday Escape</div>
+          <div class="brand-sub"><span id="live-dot" class="live-dot"></span><span id="live-txt">連線中...</span></div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-pieces" class="piece-pill" onclick="switchTab('vault')">💎 <span id="hdr-pieces">1</span></button>
+        <button id="btn-gm" class="gm-trigger" onclick="openGmModal()">🎀 GM</button>
+      </div>
+    </header>
+
+    <!-- One-tap persistent Auto-GPS activation banner -->
+    <div id="gps-auto-bar" class="gps-auto-bar">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12.5px;font-weight:900;color:var(--mint-deep)">📡 啟動全自動探險雷達（只需按一次！）</div>
+        <div id="gps-bar-sub" style="font-size:11.5px;color:var(--ink-soft)">開啟後全程自動感應距離同向 Cute Cute Mui 同步進度，唔使手動傳送！</div>
+      </div>
+      <button id="gps-bar-btn" class="btn btn-mint btn-sm" onclick="startGpsTracking(true)">🧭 開啟</button>
+    </div>
+
+    <!-- GM Floating Review Bar -->
+    <section id="gm-ribbon" class="gm-ribbon">
+      <div class="gm-ribbon-head">
+        <span>🎀 Cute Cute Mui 試玩／監控模式</span>
+        <button class="btn btn-soft btn-sm" onclick="toggleGmReviewOff()">隱藏頂欄</button>
+      </div>
+      <div class="gm-quick-row">
+        <button class="btn btn-mint btn-sm" onclick="gmSimulateGpsArrival()">📍 模擬此關 GPS</button>
+        <button class="btn btn-gold btn-sm" onclick="gmJumpNextStage()">⏭️ 跳下一關</button>
+        <button class="btn btn-primary btn-sm" onclick="openGmModal('monitor')">📡 開實時監控</button>
+        <button class="btn btn-soft btn-sm" onclick="gmResetAll()">🔄 一鍵重置</button>
+      </div>
+    </section>
+
+    <!-- Remote Love Note from Cute Cute Mui -->
+    <div id="love-banner" class="love-banner">
+      <div style="font-size:24px">💌</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:900;color:var(--coral-deep)">Cute Cute Mui 傳來即時小紙條：</div>
+        <div id="love-banner-text" style="font-size:14px;font-weight:700;color:var(--ink)"></div>
+      </div>
+      <button class="btn btn-soft btn-sm" onclick="dismissLoveBanner()">收到💖</button>
+    </div>
+
+    <!-- TAB 1: MISSION JOURNAL -->
+    <main id="tab-mission">
+      <section class="hero-card">
+        <div class="washi-tape"></div>
+        <div style="display:flex;justify-content:center;margin:2px 0 6px">
+          <svg width="74" height="64" viewBox="0 0 90 78" fill="none" aria-label="生日蛋糕">
+            <path class="candle-flame" d="M32 14 C32 9 36 7 36 13 C36 16 32 17 32 14Z" fill="#FFB347"/>
+            <path class="candle-flame" style="animation-delay:.25s" d="M45 10 C45 5 49 3 49 9 C49 12 45 13 45 10Z" fill="#FF7582"/>
+            <path class="candle-flame" style="animation-delay:.5s" d="M58 14 C58 9 62 7 62 13 C62 16 58 17 58 14Z" fill="#FFB347"/>
+            <rect x="31.5" y="16" width="5" height="14" rx="2.5" fill="#F26B7A"/>
+            <rect x="44.5" y="12" width="5" height="18" rx="2.5" fill="#43A685"/>
+            <rect x="57.5" y="16" width="5" height="14" rx="2.5" fill="#E69B2E"/>
+            <rect x="16" y="30" width="62" height="36" rx="12" fill="#FFE6C8" stroke="#3A2A24" stroke-width="2.4"/>
+            <path d="M16 40 C16 33 21 30 28 30 H66 C73 30 78 33 78 40 C78 44 73 46 70 43 C67 40 63 45 59 45 C55 45 52 40 48 43 C44 46 40 40 36 44 C32 47 28 41 24 44 C20 46 16 44 16 40Z" fill="#F68996" stroke="#3A2A24" stroke-width="2"/>
+            <circle cx="37" cy="54" r="2.4" fill="#3A2A24"/><circle cx="57" cy="54" r="2.4" fill="#3A2A24"/>
+            <ellipse cx="32" cy="57" rx="3.2" ry="1.8" fill="#F7A7B2"/><ellipse cx="62" cy="57" rx="3.2" ry="1.8" fill="#F7A7B2"/>
+            <path d="M43 55 Q47 59 51 55" stroke="#3A2A24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="47" cy="69" rx="37" ry="5" fill="#F2DFCF" stroke="#3A2A24" stroke-width="2"/>
+          </svg>
+        </div>
+        <h1 class="hero-h1">Happy Birthday, Hin Hin 2.0! 🎉</h1>
+        <p class="hero-sub">
+          Cute Cute Mui 專設嘅<strong>「兩日一夜 · 18 關生日大逃脫」</strong>！<br/>
+          每一大關都有 <strong>3 個解謎與互動試煉</strong>，唔搭的士、唔睇地圖，儲 <strong>💎 Pieces</strong> 揭開驚喜！
+        </p>
+        <div class="stamp-strip" id="stamp-strip"></div>
+      </section>
+
+      <div id="stage-container"></div>
+    </main>
+
+    <!-- TAB 2: REWARD VAULT -->
+    <section id="tab-vault" class="hidden">
+      <div class="journal-card">
+        <div class="washi-tape washi-mint"></div>
+        <div class="card-tag gold">💎 《魔鬼的計謀》高難度碎片經濟</div>
+        <h2 class="stage-title">生日特權兌換庫</h2>
+        <p class="stage-story">
+          全旅程共 <strong>18 個試煉</strong>（滿分理論最高 37 Pieces）。買提示每次扣 <strong>-2 Pieces</strong>，答錯太多會減獎勵！想換 <strong>34 Pieces 終極黃金許願券</strong>，真係要靠《魔鬼的計謀》級數嘅腦袋（或者現實氹掂 Cute Cute Mui 😜）！
+        </p>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><div class="val" id="vault-pieces">1</div><div class="lbl">現有 Pieces</div></div>
+          <div class="stat-mini"><div class="val" id="vault-solved">0/18</div><div class="lbl">已破試煉</div></div>
+          <div class="stat-mini"><div class="val" id="vault-mistakes">0</div><div class="lbl">答錯次數</div></div>
+        </div>
+        <div id="vault-list" style="margin-top:11px"></div>
+        <div style="margin-top:15px;padding-top:13px;border-top:1.5px dashed var(--border)">
+          <div style="font-size:13px;font-weight:900;margin-bottom:4px">🎁 Cute Cute Mui 秘密加分碼</div>
+          <div style="font-size:12px;color:var(--ink-soft);margin-bottom:8px">現實中清唱林家謙或者做暖男行為，可以向 Cute Cute Mui 申請秘密加分碼！</div>
+          <div class="input-row">
+            <input id="bonus-code-input" class="text-input" placeholder="輸入秘密加分碼..." />
+            <button class="btn btn-gold" onclick="redeemBonusCode()">兌換</button>
+          </div>
+          <div id="bonus-feedback" class="feedback-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: POLAROID SCRAPBOOK -->
+    <section id="tab-scrapbook" class="hidden">
+      <div class="journal-card">
+        <div class="washi-tape"></div>
+        <div class="card-tag">📸 兩日一夜生日回憶手冊</div>
+        <h2 class="stage-title">拍立得相簿 & 6 大探險印章</h2>
+        <p class="stage-story">沿途影低 Hin Hin 2.0 同 Cute Cute Mui 嘅生日合照，自動貼成手繪拍立得留念！</p>
+        <div id="passport-stamps-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px"></div>
+        <div style="text-align:center;margin-bottom:14px">
+          <label class="btn btn-primary" style="cursor:pointer">
+            📷 新增拍立得合照
+            <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePolaroidUpload(event)" />
+          </label>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:5px">相片只會安全保存在你部手機瀏覽器內</div>
+        </div>
+        <div id="polaroid-wall"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GUIDE & TERENCE LAM PLAYLIST -->
+    <section id="tab-guide" class="hidden">
+      <div class="journal-card">
+        <div class="washi-tape washi-mint"></div>
+        <div class="card-tag berry">🎵 旅途 BGM ＆ 規則手冊</div>
+        <h2 class="stage-title">探險守則 & 林家謙歌單</h2>
+        <div class="clue-list">
+          <div>🚫 <strong>零的士守則</strong>：全程港鐵、巴士、小巴加雙腳，享受山海小旅行！</div>
+          <div>🙈 <strong>絕不劇透守則</strong>：到達前唔准偷睇 Google Maps 終點，跟住盲盒指引同距離雷達行！</div>
+          <div>🧠 <strong>18 關魔鬼計謀守則</strong>：每一 Part 都有 3 個不同類型嘅解謎／小遊戲；買提示扣 2 Pieces！</div>
+          <div>📡 <strong>自動雷達貼士</strong>：開始時按一次「開啟探險雷達」，全程會自動更新距離同自動向 Cute Cute Mui 報平安，唔使每次手動㩒掣！</div>
+        </div>
+        <h3 style="font-size:15px;font-weight:900;margin:14px 0 7px">🎧 兩日一夜林家謙推薦歌單</h3>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:13px">
+          <div style="background:#FFF8EE;border:1px solid var(--border);border-radius:12px;padding:9px 11px"><strong>🚇 出發搭車聽：</strong>〈神奇的糊塗魔藥〉・〈特倫斯夢遊仙境〉</div>
+          <div style="background:#EEFAF5;border:1px solid #C5EBDC;border-radius:12px;padding:9px 11px"><strong>🌊 睇海吹風聽：</strong>〈夏之風物詩〉・〈聽風〉・〈一人之境〉</div>
+          <div style="background:#FFF1F3;border:1px solid #FAD0D6;border-radius:12px;padding:9px 11px"><strong>🕯️ 生日夜晚聽：</strong>〈時光倒流一句話〉・〈某種老朋友〉・〈邊一個發明了 ENCORE〉</div>
+        </div>
+        <div style="margin-top:14px;text-align:center">
+          <button class="btn btn-soft btn-sm" onclick="sendWhatsAppReport()">💬 額外手動傳送一張進度卡去 WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" aria-label="主選單">
+    <button id="nav-mission" class="nav-btn active" onclick="switchTab('mission')"><span class="ico">🗺️</span><span>闖關(18)</span></button>
+    <button id="nav-vault" class="nav-btn" onclick="switchTab('vault')"><span class="ico">💎</span><span>兌換庫</span></button>
+    <button id="nav-scrapbook" class="nav-btn" onclick="switchTab('scrapbook')"><span class="ico">📸</span><span>拍立得</span></button>
+    <button id="nav-guide" class="nav-btn" onclick="switchTab('guide')"><span class="ico">🎵</span><span>守則歌單</span></button>
+  </nav>
+
+  <!-- GM CONTROL ROOM MODAL -->
+  <div id="gm-modal" class="modal-backdrop" onclick="if(event.target===this) closeGmModal()">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:16px;font-weight:900;color:var(--coral-deep)">🎀 Cute Cute Mui 實時監控 & 試玩台</div>
+          <div style="font-size:12px;color:var(--ink-muted)">全自動接收佢位置 · 內含 18 關完整答案</div>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="closeGmModal()">關閉 ✕</button>
+      </div>
+
+      <div id="gm-pin-gate">
+        <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0">輸入 Cute Cute Mui 管理員 PIN 碼（<strong>5200</strong>）：</p>
+        <div class="input-row">
+          <input id="gm-pin-input" type="password" inputmode="numeric" class="text-input" placeholder="輸入 4 位數 PIN..." />
+          <button class="btn btn-primary" onclick="verifyGmPin()">解鎖</button>
+        </div>
+        <div id="gm-pin-err" class="feedback-msg"></div>
+      </div>
+
+      <div id="gm-panel" class="hidden">
+        <div class="gm-tabs">
+          <button id="gmt-monitor" class="gm-tab active" onclick="switchGmTab('monitor')">📡 自動實時監控</button>
+          <button id="gmt-review" class="gm-tab" onclick="switchGmTab('review')">🎮 試玩 / Review</button>
+          <button id="gmt-answers" class="gm-tab" onclick="switchGmTab('answers')">📖 18 關答案</button>
+        </div>
+
+        <!-- GM TAB 1: ZERO-CLICK AUTOMATIC LIVE MONITOR -->
+        <div id="gm-view-monitor">
+          <div class="journal-card" style="margin:0 0 11px;padding:12px;background:#F5FCF9;border-color:#9DDAC4">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+              <strong style="color:var(--mint-deep);font-size:13.5px">📡 Hin Hin 2.0 自動追蹤雷達</strong>
+              <span id="gm-conn-badge" style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#FFF;border:1px solid #9DDAC4;color:var(--mint-deep)">連線中...</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--ink-soft)">
+              ✅ <strong>完全免點擊！</strong>只要 Hin Hin 2.0 一開始按咗一次「開啟探險雷達」，佢嘅定位、距離同過關進度會用 <strong>AES-256 端對端加密</strong> 自動實時同步到呢頁！
+            </div>
+
+            <!-- Live HK Route Progress -->
+            <div id="gm-route-track" class="route-track"></div>
+
+            <!-- Live Stats -->
+            <div class="stat-mini-grid">
+              <div class="stat-mini"><div class="val" id="gm-m-stage">-</div><div class="lbl">目前關卡</div></div>
+              <div class="stat-mini"><div class="val" id="gm-m-solved">0/18</div><div class="lbl">已破試煉</div></div>
+              <div class="stat-mini"><div class="val" id="gm-m-pieces">-</div><div class="lbl">💎 Pieces</div></div>
+            </div>
+
+            <div id="gm-live-detail" style="font-size:12.5px;color:var(--ink);background:#FFF;border:1px solid #D3EEE3;border-radius:11px;padding:10px;margin-top:8px">
+              ⏳ 等待 Hin Hin 2.0 打開遊戲連線...（你而家喺同一部機試玩都會即時更新！）
+            </div>
+
+            <div id="gm-map-wrap" style="margin-top:9px;display:none">
+              <iframe id="gm-osm-frame" title="即時地圖預覽" style="width:100%;height:175px;border:1.5px solid #B7E4D3;border-radius:12px;background:#FFF" loading="lazy"></iframe>
+              <a id="gm-gmaps-link" href="#" target="_blank" rel="noopener" class="btn btn-mint btn-sm btn-full" style="margin-top:6px">🗺️ 喺 Google Maps 打開佢精準即時位置</a>
+            </div>
+
+            <div style="margin-top:9px">
+              <div style="font-size:12px;font-weight:900;color:var(--ink-soft)">📝 最近動態紀錄：</div>
+              <div id="gm-feed" class="feed-list"><div>暫無紀錄</div></div>
+            </div>
+          </div>
+
+          <!-- Two-way Remote Controls -->
+          <div class="journal-card" style="margin:0 0 11px;padding:12px">
+            <div style="font-size:13px;font-weight:900;margin-bottom:6px">💌 遠端傳送小紙條／幫佢解圍（即時彈去佢手機！）</div>
+            <div class="input-row" style="margin-top:0;margin-bottom:8px">
+              <input id="gm-remote-note" class="text-input" style="font-size:13px" placeholder="例如：行快啲啦壽星仔💖就到喇！" />
+              <button class="btn btn-primary btn-sm" onclick="gmSendRemoteNote()">即時發送</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-mint btn-sm" onclick="gmSendRemoteCommand('unlock_gps')">🔓 遠端解鎖目前 GPS</button>
+              <button class="btn btn-gold btn-sm" onclick="gmSendRemoteCommand('gift_piece')">💎 遠端送 +2 Pieces</button>
+            </div>
+          </div>
+
+          <details class="subtle-box">
+            <summary>⚙️ 房間加密代號 & 備用設定（通常唔使改）</summary>
+            <div style="font-size:11.5px;color:var(--ink-soft);margin-top:6px">
+              目前加密頻道：<code id="gm-room-display"></code><br/>
+              只要你同 Hin Hin 2.0 開同一條 GitHub Pages 網址就會自動配對同步！你亦可以收藏加咗 <code>?mode=gm</code> 嘅網址做專屬監控書籤。
+            </div>
+          </details>
+        </div>
+
+        <!-- GM TAB 2: REVIEW & TEST -->
+        <div id="gm-view-review" class="hidden">
+          <div class="clue-list"><div><strong>快速試玩指南：</strong>逐關跳入去試玩哂 18 個小遊戲、模擬 GPS 抵達同拆火漆信封！臨生日當日按下方「<strong>一鍵重置</strong>」就變返全新 0 劇透狀態！</div></div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px">
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(0)">Stage 0 · 南昌出發</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(1)">Stage 1 · 必嘉坊會合</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(2)">Stage 2 · 鑽石山 & 92巴</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(3)">Stage 3 · WM Hotel</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(4)">Stage 4 · Day 2 退房</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(5)">Stage 5 · Sugar+ 晚餐</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-mint btn-full" onclick="gmSimulateGpsArrival(); closeGmModal();">📍 模擬目前關卡 GPS 到達</button>
+            <button class="btn btn-gold btn-full" onclick="gmAddTestPieces(10)">💎 測試加 +10 Pieces（試玩兌換庫）</button>
+            <button class="btn btn-soft btn-full" onclick="gmResetAll()">🔄 一鍵清空測試紀錄（正式交俾 Hin Hin 2.0 前按）</button>
+          </div>
+        </div>
+
+        <!-- GM TAB 3: ALL 18 ANSWERS -->
+        <div id="gm-view-answers" class="hidden">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🚇 Stage 0（南昌站出發）</strong><br/>① 算式鎖：<code>43</code>（8+7×5）<br/>② 數列密室：<code>42</code>（n×(n+1)）<br/>③ 執喼記憶翻牌：配對 6 對卡片</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🤝 Stage 1（必嘉坊 Baker Circle｜GPS碼 <code>MUI101</code>）</strong><br/>① 林家謙邏輯陣：<strong>時光倒流一句話 → 某種老朋友 → 一人之境 → 神奇的糊塗魔藥</strong><br/>② 紅白牌推理：<code>369</code>（3+6+9=18, 9-3=6, 6=2×3）<br/>③ 林家謙快問快答：一人之境 / 邊一個發明了 ENCORE / 神奇的糊塗魔藥</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🚌 Stage 2（鑽石山轉 92 巴｜GPS碼 <code>MUI202</code>）</strong><br/>① 巴士號碼法則：<code>92</code>（十位 🍜+🍣，個位 🍲-🍣）<br/>② 3×3 蛋糕點燈：最佳 3 步 <strong>左上 → 右中 → 下中</strong><br/>③ 日料 Mastermind：<strong>🍜 🍲 🍣 🍵</strong></div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🌊 Stage 3（WM Hotel 西貢｜GPS碼 <code>MUI303</code>）</strong><br/>① 海景九宮魔方陣（和=15）：上中 <code>1</code>、左中 <code>3</code>、右中 <code>7</code>、下中 <code>9</code><br/>② 打邊爐神秤（含和牛共4樣=25）：<strong>🥩和牛(11) + 🦐鮮蝦(8) + 🥬娃娃菜(4) + 🍥鳴門卷(2)</strong><br/>③ 拉麵火候盲秒挑戰：於 3.50s–4.20s 之間撳撈麵</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>☀️ Stage 4（Day 2 · 12:00 Check-out）</strong><br/>① 真話謊言禮盒：<strong>💚 薄荷盒</strong>（只得星空盒講真話）<br/>② 壽司凱撒密碼（<code>UDPHQ</code> 退3格）：<code>RAMEN</code><br/>③ 情侶默契 3 題：全選最甜最啱你哋嘅選項！</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🕯️ Stage 5（18:00 銅鑼灣 Sugar+｜GPS碼 <code>MUI505</code>）</strong><br/>① 終極天秤方程：<code>3E</code>（3 個站、E 出口）<br/>② 3×3 最高分路徑：最高 <strong>27 分</strong>（路徑 <code>↓ ↓ → →</code>：3→6→4→9→5）<br/>③ 終極 4 位數金庫：<code>2967</code>（2日、1+8=9、12÷2=6、9-2=7）</div>
+            <div class="journal-card" style="margin:0;padding:10px;background:var(--gold-soft)"><strong>🎁 現場秘密加分碼（限用一次）：</strong> <code>RAMEN2</code> (+2💎) · <code>HOTPOT2</code> (+2💎) · <code>TERENCE3</code> (+3💎)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-app Toast & Dialog -->
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+  <div id="app-dialog" class="modal-backdrop" style="align-items:center;z-index:160">
+    <div class="dialog-card">
+      <div id="dialog-title" style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:6px"></div>
+      <div id="dialog-msg" style="font-size:13.5px;color:var(--ink-soft);white-space:pre-line;margin-bottom:12px"></div>
+      <input id="dialog-input" class="text-input hidden" style="width:100%;margin-bottom:12px" />
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="dialog-cancel" class="btn btn-soft btn-sm">取消</button>
+        <button id="dialog-ok" class="btn btn-primary btn-sm">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       Mission: Birthday Escape v2 — 18 Games + Zero-Click Auto GPS
+       AES-256-GCM Encrypted MQTT-over-WSS Real-time Sync
+       ============================================================ */
+    const SECRET = {
+      hotelName: decodeSecret('V00gSG90ZWzvvIjopb/osqLmg6DmsJHot68gMjgg6Jmf77yJ'),
+      hotelArea: decodeSecret('6KW/6LKi5rW35pmvIFN0YXljYXRpb24='),
+      dinnerPlace: decodeSecret('6YqF6ZG854GjIFN1Z2FyK++8iOezluihlyAyNeKAkzMxIOiZn++8iQ=='),
+      dinnerShort: decodeSecret('6YqF6ZG854GjIFN1Z2FyKw==')
+    };
+    function decodeSecret(b64) {
+      try { return new TextDecoder('utf-8').decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))); }
+      catch (e) { return ''; }
+    }
+    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+    const GM_PIN = '5200';
+    const DEFAULT_ROOM = 'hh2ccm-8a4f2e91c7d3b506';
+    const MQTT_BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+
+    const CHECKPOINTS = {
+      start: { name: '南昌站', lat: 22.32666, lng: 114.15340, radius: 220 },
+      stage1: { label: '神秘隊友會合點', revealedName: '必嘉坊 Baker Circle', lat: 22.30691, lng: 114.18468, radius: 180, gmCode: 'MUI101' },
+      stage2a: { label: '未知中轉巴士總站', revealedName: '鑽石山站 C2 巴士總站', lat: 22.34073, lng: 114.20188, radius: 210, gmCode: 'MUI202' },
+      stage3: { label: '終極 Staycation 神秘座標', revealedName: SECRET.hotelName, lat: 22.38583, lng: 114.27588, radius: 150, gmCode: 'MUI303' },
+      stage5: { label: '18:00 秘密慶功晚餐座標', revealedName: SECRET.dinnerPlace, lat: 22.28011, lng: 114.18686, radius: 130, gmCode: 'MUI505' }
+    };
+
+    const STAGES_META = [
+      { id: 0, short: '出發', stamp: '🚇', stampLabel: '南昌啟程', games: ['g0_1', 'g0_2', 'g0_3'], labels: ['算式鎖', '數列密室', '記憶翻牌'] },
+      { id: 1, short: '會合', stamp: '🤝', stampLabel: '營救隊友', games: ['g1_1', 'g1_2', 'g1_3'], labels: ['家謙邏輯', '紅白牌局', '歌詞接龍'] },
+      { id: 2, short: '轉移', stamp: '🚌', stampLabel: '92號密令', games: ['g2_1', 'g2_2', 'g2_3'], labels: ['巴士法則', '蛋糕點燈', '日料密碼'] },
+      { id: 3, short: '驚喜', stamp: '🌊', stampLabel: '海風揭曉', games: ['g3_1', 'g3_2', 'g3_3'], labels: ['九宮魔方', '邊爐神秤', '拉麵火候'] },
+      { id: 4, short: 'Day 2', stamp: '⏰', stampLabel: '12點逃生', games: ['g4_1', 'g4_2', 'g4_3'], labels: ['真話禮盒', '壽司密碼', '默契考驗'] },
+      { id: 5, short: '晚餐', stamp: '🕯️', stampLabel: '18:00大結局', games: ['g5_1', 'g5_2', 'g5_3'], labels: ['天秤方程', '迷宮極值', '終極金庫'] }
+    ];
+
+    const ALL_GAME_IDS = STAGES_META.flatMap(s => s.games);
+    const TERENCE_SONGS = [{ id:'A', title:'〈一人之境〉' }, { id:'B', title:'〈時光倒流一句話〉' }, { id:'C', title:'〈神奇的糊塗魔藥〉' }, { id:'D', title:'〈某種老朋友〉' }];
+    const TERENCE_SOLUTION = ['B', 'D', 'A', 'C'];
+    const MM_ICONS = ['🍜', '🍣', '🍲', '🍤', '🍡', '🍵'];
+    const MM_SECRET = ['🍜', '🍲', '🍣', '🍵'];
+    const LIGHTS_INITIAL = [0, 0, 0, 0, 1, 0, 0, 0, 1];
+    const HOTPOT_ITEMS = [
+      { id:'wagyu', label:'🥩 日本和牛', w:11 },
+      { id:'shrimp', label:'🦐 彈牙鮮蝦', w:8 },
+      { id:'ring', label:'🥟 黃金響鈴', w:7 },
+      { id:'mush', label:'🍄 花菇皇', w:6 },
+      { id:'veg', label:'🥬 甜娃娃菜', w:4 },
+      { id:'naru', label:'🍥 鳴門卷', w:2 }
+    ];
+    const PATH_MATRIX = [3, 7, 2, 6, 1, 8, 4, 9, 5]; // optimal path 0->3->6->7->8 = 27
+    const MEM_DECK_BASE = ['🍜','🍜','🍲','🍲','🍣','🍣','🎧','🎧','🎂','🎂','💖','💖'];
+
+    const QUIZ_G1_3 = [
+      { q: '「一個人原來都可以盡興，多了人卻還沒多高興」係林家謙邊首經典歌？', opts: ['〈一人之境〉', '〈某種老朋友〉', '〈拼命無恙〉'], ans: 0 },
+      { q: '林家謙邊一首歌奪得 2022 叱咤樂壇「至尊歌曲大獎」？', opts: ['〈時光倒流一句話〉', '〈邊一個發明了 ENCORE〉', '〈夏之風物詩〉'], ans: 1 },
+      { q: '邊首林家謙作品歌名入面藏住一種「魔法藥水」，聽完特別開心？', opts: ['〈特倫斯夢遊仙境〉', '〈小林不動產〉', '〈神奇的糊塗魔藥〉'], ans: 2 }
+    ];
+    const QUIZ_G4_3 = [
+      { q: '夜晚 10 點兩個突然肚餓，邊種美食最能一秒收買 Hin Hin 2.0 同 Cute Cute Mui？', opts: ['滾熱辣打邊爐 / 濃湯拉麵 🍲🍜', '淨飲白開水', '食生菜沙律'], ans: 0 },
+      { q: '生日 Staycation 最正確嘅拍拖態度係？', opts: ['偷睇 Google Maps 劇透自己', '全程拖實 Cute Cute Mui 聽林家謙享受驚喜 💖', '趕住返屋企'], ans: 1 },
+      { q: '如果今次唔夠 34 Pieces 換終極許願券，邊個係唯一合法逆轉秘技？', opts: ['現實中清唱林家謙氹 Cute Cute Mui 派加分碼 🎵', '強行改分', '放棄唔換'], ans: 0 }
+    ];
+
+    const REWARDS = [
+      { id:'ramen', icon:'🍜', title:'拉麵終極加料特權券', desc:'下次食拉麵，溏心蛋＋厚切叉燒＋升級湯底 Cute Cute Mui 全包！', cost:14 },
+      { id:'hotpot', icon:'🍲', title:'打邊爐點菜總司令券', desc:'下次打邊爐由 Hin Hin 2.0 全權話事揀湯底、和牛同配料！', cost:22 },
+      { id:'terence', icon:'🎵', title:'林家謙點唱 ＋ 15分鐘肩頸按摩券', desc:'邊播林家謙歌單，邊享 Cute Cute Mui 15 分鐘五星專屬按摩！', cost:28 },
+      { id:'crown', icon:'👑', title:'終極大獎：生日黃金許願券', desc:'極高難度終極大獎（滿分 37 需儲 34 顆）！無條件答應你一個合理願望！', cost:34 }
+    ];
+    const BONUS_CODES = {
+      'RAMEN2': { pieces:2, msg:'🍜 拉麵魂爆發！Cute Cute Mui 賞你 +2 Pieces！' },
+      'HOTPOT2': { pieces:2, msg:'🍲 打邊爐神隊友！Cute Cute Mui 賞你 +2 Pieces！' },
+      'TERENCE3': { pieces:3, msg:'🎵 林家謙真愛認證！Cute Cute Mui 賞你 +3 Pieces！' }
+    };
+    const AFTERNOON_IDEAS = [
+      { emoji:'🍜', title:'拉麵元氣補給戰', desc:'搵間高評分日式拉麵做 Day 2 Lunch，食完再繼續下晝慢活！' },
+      { emoji:'☕', title:'海風 Cafe × 林家謙時刻', desc:'喺海旁搵間靚 Cafe 飲杯凍啡，一人一邊耳機聽〈夏之風物詩〉！' },
+      { emoji:'📸', title:'海濱拍立得 3 連拍任務', desc:'喺海濱長廊／碼頭影 3 張最搞怪嘅生日合照留念！' },
+      { emoji:'🍡', title:'日式甜品下午茶', desc:'搵間抹茶甜品或者窩夫小店，享受壽星仔專屬甜品時間！' },
+      { emoji:'🕹️', title:'市區夾公仔大作戰', desc:'提早出港島行街夾公仔／扭蛋，幫對方夾一隻生日吉祥物！' },
+      { emoji:'🛍️', title:'神秘小店尋寶 30 分鐘', desc:'各自揀一份搞笑或者可愛生日小禮物送俾對方！' }
+    ];
+    const PACKING_ITEMS = ['🪪 身份證（超重要，唔帶入唔到場！）','🩳 泳衣／替換靚衫＋過夜用品','👟 舒服好行波鞋（全程唔搭的士！）','🔋 外置充電器＋線（自動 GPS 必備）','🎧 耳機（搭車聽林家謙專用）','💖 一顆乖乖聽 Cute Cute Mui 指揮嘅心'];
+    const CHECKOUT_ITEMS = ['🔑 兩張房卡準備交還','🔌 電話叉電線＆插蘇無漏喺床頭','🧴 護膚品／私人小物收齊','🎁 生日戰利品＆合照記憶滿滿','🤝 拖實 Cute Cute Mui 準備下午大冒險'];
+
+    const STORAGE_KEY = 'hinhin_bday_escape_v2';
+    const DEFAULT_STATE = {
+      unlockedStage: 0, viewingStage: 0, activeGameIdx: [0,0,0,0,0,0],
+      pieces: 1, mistakes: 0, hintsUsed: {},
+      solved: Object.fromEntries(ALL_GAME_IDS.map(k => [k, false])),
+      attempts: Object.fromEntries(ALL_GAME_IDS.map(k => [k, 0])),
+      arrived: { stage1:false, stage2a:false, stage3:false, stage5:false },
+      revealed: { stage3:false, stage5:false },
+      packing: {}, checkout: {}, redeemed: [], usedBonus: [], polaroids: [],
+      terenceSlots: [null,null,null,null], selectedSlot: 0,
+      lights: [...LIGHTS_INITIAL], lightsMoves: 0,
+      mmGuess: [null,null,null,null], mmHistory: [],
+      hotpotPicked: [],
+      pathTrace: [0],
+      quizStep: { g1_3: 0, g4_3: 0 },
+      memDeck: [], memMatched: [], memFlips: 0,
+      afternoonPick: null,
+      gpsAutoStart: false,
+      roomId: DEFAULT_ROOM,
+      gmUnlocked: false, gmRibbonVisible: false,
+      lastRemoteCmdId: '',
+      feed: []
+    };
+
+    let state = loadState();
+    let gpsWatchId = null, currentPos = null, deviceHeading = null, currentDistMeters = null;
+    let countdownTimer = null, memOpen = [], memLock = false;
+    let ramenRunning = false, ramenStartTs = 0, ramenRaf = null, ramenLastVal = null;
+    let lastAutoPushTs = 0, lastAutoPushPos = null;
+    let liveTelemetry = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return initFreshDeck(cloneObj(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        const s = {
+          ...cloneObj(DEFAULT_STATE), ...p,
+          solved: { ...DEFAULT_STATE.solved, ...(p.solved || {}) },
+          attempts: { ...DEFAULT_STATE.attempts, ...(p.attempts || {}) },
+          arrived: { ...DEFAULT_STATE.arrived, ...(p.arrived || {}) },
+          revealed: { ...DEFAULT_STATE.revealed, ...(p.revealed || {}) },
+          quizStep: { ...DEFAULT_STATE.quizStep, ...(p.quizStep || {}) },
+          activeGameIdx: Array.isArray(p.activeGameIdx) && p.activeGameIdx.length === 6 ? p.activeGameIdx : [0,0,0,0,0,0],
+          lights: Array.isArray(p.lights) && p.lights.length === 9 ? p.lights : [...LIGHTS_INITIAL],
+          terenceSlots: Array.isArray(p.terenceSlots) && p.terenceSlots.length === 4 ? p.terenceSlots : [null,null,null,null],
+          mmGuess: Array.isArray(p.mmGuess) && p.mmGuess.length === 4 ? p.mmGuess : [null,null,null,null],
+          pathTrace: Array.isArray(p.pathTrace) && p.pathTrace.length >= 1 ? p.pathTrace : [0],
+          hotpotPicked: Array.isArray(p.hotpotPicked) ? p.hotpotPicked : [],
+          memMatched: Array.isArray(p.memMatched) ? p.memMatched : [],
+          feed: Array.isArray(p.feed) ? p.feed : []
+        };
+        return initFreshDeck(s);
+      } catch (e) { return initFreshDeck(cloneObj(DEFAULT_STATE)); }
+    }
+    function initFreshDeck(s) {
+      if (!Array.isArray(s.memDeck) || s.memDeck.length !== 12) {
+        const d = [...MEM_DECK_BASE];
+        for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+        s.memDeck = d;
+      }
+      return s;
+    }
+    function addFeed(eventText) {
+      const t = new Date().toLocaleTimeString('zh-HK', { hour:'2-digit', minute:'2-digit' });
+      state.feed.unshift(`${t} · ${eventText}`);
+      if (state.feed.length > 15) state.feed.pop();
+    }
+    function saveState(forceSync = false) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (forceSync) publishTelemetry(true);
+    }
+
+    /* ============================================================
+       TOAST, DIALOG & CONFETTI
+       ============================================================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-bar'); if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+    function openConfirmDialog(title, msg, onConfirm) {
+      const w = document.getElementById('app-dialog'), inp = document.getElementById('dialog-input');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-msg').textContent = msg;
+      inp.classList.add('hidden'); w.classList.add('open');
+      const close = () => w.classList.remove('open');
+      document.getElementById('dialog-cancel').onclick = close;
+      document.getElementById('dialog-ok').onclick = () => { close(); onConfirm(); };
+    }
+    function openPromptDialog(title, msg, defVal, onSubmit) {
+      const w = document.getElementById('app-dialog'), inp = document.getElementById('dialog-input');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-msg').textContent = msg;
+      inp.classList.remove('hidden'); inp.value = defVal || ''; w.classList.add('open');
+      setTimeout(() => inp.focus(), 60);
+      const close = () => w.classList.remove('open');
+      document.getElementById('dialog-cancel').onclick = close;
+      document.getElementById('dialog-ok').onclick = () => { const v = inp.value; close(); onSubmit(v); };
+    }
+    const confettiCanvas = document.getElementById('confetti-canvas'), cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [], confettiRunning = false;
+    function launchConfetti(count = 70) {
+      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+      const colors = ['#F26B7A','#F5BD57','#43A685','#7FB4E8','#C68BE8','#FF9F68'];
+      for (let i = 0; i < count; i++) confettiParticles.push({ x:Math.random()*confettiCanvas.width, y:-15-Math.random()*140, w:7+Math.random()*6, h:5+Math.random()*5, vx:(Math.random()-.5)*4.5, vy:2.5+Math.random()*4, rot:Math.random()*360, vr:(Math.random()-.5)*10, color:colors[Math.floor(Math.random()*colors.length)], alpha:1 });
+      if (!confettiRunning) { confettiRunning = true; requestAnimationFrame(tickConfetti); }
+    }
+    function tickConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.rot+=p.vr; if(p.y>confettiCanvas.height-60) p.alpha-=.03; cCtx.save(); cCtx.globalAlpha=Math.max(0,p.alpha); cCtx.translate(p.x,p.y); cCtx.rotate(p.rot*Math.PI/180); cCtx.fillStyle=p.color; cCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cCtx.restore(); });
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) requestAnimationFrame(tickConfetti); else { confettiRunning = false; cCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); }
+    }
+
+    /* ============================================================
+       END-TO-END AES-256-GCM ENCRYPTION + MINI MQTT 3.1.1 OVER WSS
+       Zero External CDN · Zero Setup · Automatic Real-time Sync!
+       ============================================================ */
+    let cachedAesKey = null;
+    async function getAesKey() {
+      if (cachedAesKey) return cachedAesKey;
+      const seed = new TextEncoder().encode('HinHin2.0-CuteCuteMui-5200-' + state.roomId);
+      const hash = await crypto.subtle.digest('SHA-256', seed);
+      cachedAesKey = await crypto.subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+      return cachedAesKey;
+    }
+    async function encryptPayload(obj) {
+      const key = await getAesKey();
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const pt = new TextEncoder().encode(JSON.stringify(obj));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, pt));
+      const out = new Uint8Array(iv.length + ct.length);
+      out.set(iv, 0); out.set(ct, iv.length);
+      let bin = ''; out.forEach(b => bin += String.fromCharCode(b));
+      return 'E1:' + btoa(bin);
+    }
+    async function decryptPayload(str) {
+      if (!str || !str.startsWith('E1:')) return null;
+      try {
+        const bin = atob(str.slice(3));
+        const buf = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const iv = buf.slice(0, 12), ct = buf.slice(12);
+        const key = await getAesKey();
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+        return JSON.parse(new TextDecoder('utf-8').decode(pt));
+      } catch (e) { return null; }
+    }
+
+    // Compact Spec-Compliant MQTT 3.1.1 over WebSocket Client
+    const mqttEnc = new TextEncoder(), mqttDec = new TextDecoder();
+    function mqttStr(s) { const b = mqttEnc.encode(s); return [(b.length >> 8) & 0xFF, b.length & 0xFF, ...b]; }
+    function mqttRemLen(len) { const out = []; do { let d = len % 128; len = Math.floor(len / 128); if (len > 0) d |= 0x80; out.push(d); } while (len > 0); return out; }
+    function mqttPacketConnect(cid) {
+      const vh = [0,4,77,81,84,84, 4, 2, 0,60]; // MQTT v3.1.1, CleanSession=1, KeepAlive=60s
+      const pl = mqttStr(cid);
+      return new Uint8Array([0x10, ...mqttRemLen(vh.length + pl.length), ...vh, ...pl]);
+    }
+    function mqttPacketSubscribe(pid, topic) {
+      const vh = [(pid >> 8) & 0xFF, pid & 0xFF];
+      const pl = [...mqttStr(topic), 0x00];
+      return new Uint8Array([0x82, ...mqttRemLen(vh.length + pl.length), ...vh, ...pl]);
+    }
+    function mqttPacketPublish(topic, payloadStr, retain = true) {
+      const vh = mqttStr(topic);
+      const pl = Array.from(mqttEnc.encode(payloadStr));
+      return new Uint8Array([retain ? 0x31 : 0x30, ...mqttRemLen(vh.length + pl.length), ...vh, ...pl]);
+    }
+
+    class MiniMqttClient {
+      constructor() {
+        this.ws = null; this.connected = false; this.brokerIdx = 0; this.pid = 1;
+        this.pingTimer = null; this.reconnTimer = null; this.subs = new Set();
+        this.pendingPubs = []; this.buf = new Uint8Array(0);
+      }
+      connect() {
+        if (this.ws && (this.ws.readyState === 0 || this.ws.readyState === 1)) return;
+        const url = MQTT_BROKERS[this.brokerIdx % MQTT_BROKERS.length];
+        setLiveBadge(false, '連線中...');
+        try {
+          const ws = new WebSocket(url, 'mqtt');
+          ws.binaryType = 'arraybuffer';
+          this.ws = ws;
+          const failTimer = setTimeout(() => { if (!this.connected) { try { ws.close(); } catch(e){} } }, 7000);
+          ws.onopen = () => {
+            this.buf = new Uint8Array(0);
+            ws.send(mqttPacketConnect('hh2_' + Math.random().toString(36).slice(2, 10)));
+          };
+          ws.onmessage = ev => this.onData(new Uint8Array(ev.data), failTimer);
+          ws.onerror = () => {};
+          ws.onclose = () => {
+            clearTimeout(failTimer);
+            this.connected = false;
+            if (this.pingTimer) { clearInterval(this.pingTimer); this.pingTimer = null; }
+            setLiveBadge(false, '重連中...');
+            this.brokerIdx++;
+            if (this.reconnTimer) clearTimeout(this.reconnTimer);
+            this.reconnTimer = setTimeout(() => this.connect(), 3500);
+          };
+        } catch (e) { setLiveBadge(false, '離線模式'); }
+      }
+      onData(chunk, failTimer) {
+        const merged = new Uint8Array(this.buf.length + chunk.length);
+        merged.set(this.buf, 0); merged.set(chunk, this.buf.length);
+        let off = 0;
+        while (off + 2 <= merged.length) {
+          const type = merged[off] & 0xF0, flags = merged[off] & 0x0F;
+          let mult = 1, remLen = 0, idx = off + 1, done = false;
+          while (idx < merged.length) {
+            const b = merged[idx++];
+            remLen += (b & 127) * mult;
+            if ((b & 128) === 0) { done = true; break; }
+            mult *= 128;
+          }
+          if (!done || idx + remLen > merged.length) break;
+          const body = merged.subarray(idx, idx + remLen);
+          off = idx + remLen;
+          if (type === 0x20 && body[1] === 0) { // CONNACK OK
+            clearTimeout(failTimer);
+            this.connected = true;
+            setLiveBadge(true, '實時自動同步');
+            this.subs.forEach(t => this.ws.send(mqttPacketSubscribe(++this.pid, t)));
+            while (this.pendingPubs.length) { const p = this.pendingPubs.shift(); this.ws.send(mqttPacketPublish(p.topic, p.msg, p.retain)); }
+            if (this.pingTimer) clearInterval(this.pingTimer);
+            this.pingTimer = setInterval(() => { if (this.connected && this.ws?.readyState === 1) this.ws.send(new Uint8Array([0xC0, 0x00])); }, 28000);
+            publishTelemetry(true);
+          } else if (type === 0x30) { // PUBLISH
+            const tLen = (body[0] << 8) | body[1];
+            const topic = mqttDec.decode(body.subarray(2, 2 + tLen));
+            const qos = (flags >> 1) & 0x03;
+            const pOff = 2 + tLen + (qos > 0 ? 2 : 0);
+            const payload = mqttDec.decode(body.subarray(pOff));
+            handleIncomingMqtt(topic, payload);
+          }
+        }
+        this.buf = merged.slice(off);
+      }
+      subscribe(topic) {
+        this.subs.add(topic);
+        if (this.connected && this.ws?.readyState === 1) this.ws.send(mqttPacketSubscribe(++this.pid, topic));
+      }
+      publish(topic, msg, retain = true) {
+        if (this.connected && this.ws?.readyState === 1) {
+          this.ws.send(mqttPacketPublish(topic, msg, retain));
+        } else {
+          this.pendingPubs = this.pendingPubs.filter(x => x.topic !== topic);
+          this.pendingPubs.push({ topic, msg, retain });
+        }
+      }
+    }
+
+    const isGmUrl = (() => { try { return new URLSearchParams(window.location.search).get('mode') === 'gm'; } catch(e) { return false; } })();
+    function isMonitorDevice() { return isGmUrl || state.gmUnlocked; }
+
+    const mqtt = new MiniMqttClient();
+    function topicPlayer() { return `bday-escape/${state.roomId}/player`; }
+    function topicGm() { return `bday-escape/${state.roomId}/gm`; }
+
+    function setLiveBadge(ok, txt) {
+      const dot = document.getElementById('live-dot'), label = document.getElementById('live-txt'), gmB = document.getElementById('gm-conn-badge');
+      if (dot) dot.classList.toggle('on', ok);
+      if (label) label.textContent = ok ? (isMonitorDevice() ? '監控自動連線中' : (gpsWatchId !== null ? 'GPS＋自動同步中' : '實時連線中')) : txt;
+      if (gmB) gmB.textContent = ok ? '🟢 實時自動連線中' : `🟠 ${txt}`;
+    }
+
+    async function publishTelemetry(force = false) {
+      if (isMonitorDevice()) return; // Never overwrite Hin Hin 2.0's live telemetry from Cute Cute Mui's monitor device
+      const now = Date.now();
+      if (!force) {
+        const moved = (currentPos && lastAutoPushPos) ? haversineMeters(currentPos.lat, currentPos.lng, lastAutoPushPos.lat, lastAutoPushPos.lng) : 999;
+        if (now - lastAutoPushTs < 12000 && moved < 25) return;
+      }
+      lastAutoPushTs = now;
+      if (currentPos) lastAutoPushPos = { ...currentPos };
+      const solvedCount = ALL_GAME_IDS.filter(k => state.solved[k]).length;
+      const payload = {
+        stage: state.viewingStage,
+        stageLabel: STAGES_META[state.viewingStage]?.stampLabel || '',
+        unlockedStage: state.unlockedStage,
+        pieces: state.pieces,
+        solvedCount,
+        mistakes: state.mistakes,
+        distMeters: currentDistMeters,
+        lat: currentPos ? Number(currentPos.lat.toFixed(6)) : null,
+        lng: currentPos ? Number(currentPos.lng.toFixed(6)) : null,
+        acc: currentPos ? currentPos.acc : null,
+        redeemed: state.redeemed,
+        feed: state.feed.slice(0, 8),
+        updatedAt: new Date().toLocaleTimeString('zh-HK', { hour:'2-digit', minute:'2-digit', second:'2-digit' })
+      };
+      liveTelemetry = payload;
+      renderGmMonitorUI();
+      if (typeof crypto !== 'undefined' && crypto.subtle) {
+        try {
+          const enc = await encryptPayload(payload);
+          mqtt.publish(topicPlayer(), enc, true);
+        } catch (e) {}
+      }
+    }
+
+    async function handleIncomingMqtt(topic, raw) {
+      const data = await decryptPayload(raw);
+      if (!data) return;
+      if (topic === topicPlayer()) {
+        liveTelemetry = data;
+        renderGmMonitorUI();
+      } else if (topic === topicGm()) {
+        if (isMonitorDevice()) return;
+        if (!data.cmdId || data.cmdId === state.lastRemoteCmdId) return;
+        state.lastRemoteCmdId = data.cmdId;
+        if (data.note) {
+          document.getElementById('love-banner-text').textContent = data.note;
+          document.getElementById('love-banner').classList.add('visible');
+        }
+        if (data.action === 'unlock_gps') {
+          const cp = activeCheckpointKey();
+          if (cp) triggerArrival(cp);
+        } else if (data.action === 'gift_piece') {
+          state.pieces += 2;
+          addFeed('收到 Cute Cute Mui 遠端 +2 Pieces 💎');
+          launchConfetti(60);
+        }
+        saveState(true);
+        renderAll();
+      }
+    }
+
+    function renderGmMonitorUI() {
+      const d = liveTelemetry;
+      const track = document.getElementById('gm-route-track');
+      const det = document.getElementById('gm-live-detail');
+      const feedEl = document.getElementById('gm-feed');
+      if (!track || !det) return;
+      const stops = ['南昌','必嘉坊','鑽石山','WM酒店','Sugar+'];
+      const curIdx = !d ? 0 : d.stage <= 0 ? 0 : d.stage === 1 ? 1 : d.stage === 2 ? 2 : (d.stage === 3 || d.stage === 4) ? 3 : 4;
+      track.innerHTML = stops.map((nm, i) => `
+        <div class="rt-node ${i < curIdx ? 'done' : i === curIdx ? 'active' : ''}">
+          <div class="rt-dot">${i === curIdx ? '🎂' : i < curIdx ? '✓' : i + 1}</div>
+          <span>${nm}</span>
+        </div>
+      `).join('');
+      if (!d) return;
+      document.getElementById('gm-m-stage').textContent = `S${d.stage}`;
+      document.getElementById('gm-m-solved').textContent = `${d.solvedCount}/18`;
+      document.getElementById('gm-m-pieces').textContent = `${d.pieces}`;
+      det.innerHTML = `
+        <div><strong>📍 目前關卡：</strong>Stage ${d.stage} · ${d.stageLabel}</div>
+        <div><strong>🧭 距離下個目標：</strong>${d.distMeters !== null ? `約 <strong>${d.distMeters} 米</strong>` : '等待開啟 GPS'} ${d.acc ? `（誤差 ±${d.acc}m）` : ''}</div>
+        <div><strong>🎯 答錯次數：</strong>${d.mistakes} 次 ｜ <strong>已換券：</strong>${(d.redeemed || []).length} 張</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:4px">最後自動更新：${d.updatedAt}</div>
+      `;
+      const mapWrap = document.getElementById('gm-map-wrap');
+      if (d.lat && d.lng) {
+        mapWrap.style.display = 'block';
+        const bbox = `${(d.lng - 0.006).toFixed(5)},${(d.lat - 0.004).toFixed(5)},${(d.lng + 0.006).toFixed(5)},${(d.lat + 0.004).toFixed(5)}`;
+        const osmUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${d.lat},${d.lng}`;
+        const frame = document.getElementById('gm-osm-frame');
+        if (frame && frame.dataset.src !== osmUrl) { frame.src = osmUrl; frame.dataset.src = osmUrl; }
+        document.getElementById('gm-gmaps-link').href = `https://maps.google.com/?q=${d.lat},${d.lng}`;
+      }
+      if (feedEl && Array.isArray(d.feed) && d.feed.length) {
+        feedEl.innerHTML = d.feed.map(item => `<div>• ${item}</div>`).join('');
+      }
+    }
+
+    async function gmSendRemoteNote() {
+      const inp = document.getElementById('gm-remote-note'), note = (inp.value || '').trim();
+      if (!note) return;
+      const enc = await encryptPayload({ cmdId: 'note_' + Date.now(), note, action: '' });
+      mqtt.publish(topicGm(), enc, true);
+      inp.value = '';
+      showToast('💌 已即時推送小紙條到 Hin Hin 2.0 手機！');
+    }
+    async function gmSendRemoteCommand(action) {
+      const note = action === 'unlock_gps' ? '🔓 Cute Cute Mui 喺遠端幫你解鎖咗呢關 GPS 啦！繼續前進！' : '💎 Cute Cute Mui 遠端賞咗你 +2 Pieces！壽星仔繼續加油！';
+      const enc = await encryptPayload({ cmdId: action + '_' + Date.now(), note, action });
+      mqtt.publish(topicGm(), enc, true);
+      showToast('✅ 遠端指令已即時送出！');
+    }
+
+    /* ============================================================
+       GPS & HAVERSINE ENGINE (Zero-Click Automatic Streaming)
+       ============================================================ */
+    function haversineMeters(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dLat=r(c-a),dLon=r(d-b);const h=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
+    function bearingDegrees(a,b,c,d){const r=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;const y=Math.sin(r(d-b))*Math.cos(r(c)),x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b));return(deg(Math.atan2(y,x))+360)%360;}
+    function compassCardinal(deg){return ['正北 N','東北 NE','正東 E','東南 SE','正南 S','西南 SW','正西 W','西北 NW'][Math.round(deg/45)%8];}
+    function activeCheckpointKey(){const s=state.viewingStage; if(s===1&&!state.arrived.stage1)return'stage1'; if(s===2&&!state.arrived.stage2a)return'stage2a'; if(s===3&&!state.arrived.stage3)return'stage3'; if(s===5&&!state.arrived.stage5)return'stage5'; return null;}
+
+    function startGpsTracking(userTapped = false) {
+      if (!navigator.geolocation) {
+        if (userTapped) showToast('⚠️ 此預覽環境無 GPS，可用 🎀 GM (PIN 5200) 模擬抵達！');
+        return;
+      }
+      state.gpsAutoStart = true; saveState();
+      if (userTapped && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(res => { if (res === 'granted') attachOrientation(); }).catch(() => {});
+      } else { attachOrientation(); }
+      if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+      const sub = document.getElementById('gps-bar-sub'), btn = document.getElementById('gps-bar-btn');
+      if (sub) sub.textContent = '📡 衛星定位啟動中... 全程將自動更新，無需再㩒！';
+      if (btn) btn.textContent = '🔄 校正中';
+
+      gpsWatchId = navigator.geolocation.watchPosition(
+        pos => {
+          currentPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: Math.round(pos.coords.accuracy || 0) };
+          const bar = document.getElementById('gps-auto-bar');
+          if (bar) bar.classList.add('hidden');
+          setLiveBadge(mqtt.connected, 'GPS 運作中');
+          updateRadarUI();
+          publishTelemetry(false);
+        },
+        err => {
+          if (sub) sub.textContent = err.code === 1 ? '⚠️ 未允許定位權限：請於瀏覽器設定開啟位置，或問 Cute Cute Mui 攞解鎖碼' : '⚠️ 室內／地鐵訊號較弱，出地面會自動接通！';
+          if (btn) btn.textContent = '🧭 重試';
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+      );
+    }
+    function attachOrientation() {
+      window.addEventListener('deviceorientation', e => {
+        if (typeof e.webkitCompassHeading === 'number') { deviceHeading = e.webkitCompassHeading; updateRadarUI(); }
+        else if (typeof e.alpha === 'number') { deviceHeading = (360 - e.alpha) % 360; updateRadarUI(); }
+      }, true);
+    }
+    function updateRadarUI() {
+      const cpKey = activeCheckpointKey();
+      if (!cpKey || !currentPos) return;
+      const cp = CHECKPOINTS[cpKey], dist = haversineMeters(currentPos.lat, currentPos.lng, cp.lat, cp.lng);
+      currentDistMeters = Math.round(dist);
+      const bearing = bearingDegrees(currentPos.lat, currentPos.lng, cp.lat, cp.lng);
+      const rel = deviceHeading !== null ? (bearing - deviceHeading + 360) % 360 : bearing;
+      const distEl = document.getElementById('radar-dist'), heatEl = document.getElementById('radar-heat'), arrowEl = document.getElementById('radar-arrow'), metaEl = document.getElementById('radar-meta');
+      if (arrowEl) arrowEl.style.transform = `rotate(${Math.round(rel)}deg)`;
+      if (distEl) distEl.textContent = dist >= 1000 ? `${(dist / 1000).toFixed(2)} km` : `${Math.round(dist)} m`;
+      if (heatEl) {
+        if (dist <= cp.radius) { heatEl.className = 'radar-heat arrived'; heatEl.textContent = '💖 抵達目標範圍！自動解鎖中...'; triggerArrival(cpKey); }
+        else if (dist <= 350) { heatEl.className = 'radar-heat hot'; heatEl.textContent = `🔥 超級接近！向 ${compassCardinal(bearing)} 行多陣！`; }
+        else if (dist <= 1000) { heatEl.className = 'radar-heat hot'; heatEl.textContent = `🌤️ 越來越暖！目標喺 ${compassCardinal(bearing)} 方向`; }
+        else { heatEl.className = 'radar-heat'; heatEl.textContent = `🧭 搭車前進中 · 方向 ${compassCardinal(bearing)}`; }
+      }
+      if (metaEl) metaEl.textContent = `全自動 GPS 運作中（±${currentPos.acc}m）· 進入 ${cp.radius}m 自動解鎖`;
+    }
+    function triggerArrival(cpKey) {
+      if (state.arrived[cpKey]) return;
+      state.arrived[cpKey] = true;
+      addFeed(`抵達 GPS 打卡點：${CHECKPOINTS[cpKey].revealedName}`);
+      recalcStageUnlocks();
+      saveState(true);
+      launchConfetti(cpKey === 'stage3' || cpKey === 'stage5' ? 110 : 65);
+      showToast('📍 GPS 自動打卡解鎖成功！');
+      renderAll();
+    }
+    function openMysteryEnvelope(stageKey) {
+      state.revealed[stageKey] = true;
+      addFeed(stageKey === 'stage3' ? '拆開 WM Hotel 驚喜信封！' : '拆開 18:00 Sugar+ 大結局信封！');
+      recalcStageUnlocks();
+      saveState(true);
+      launchConfetti(140);
+      showToast('🎉 終極驚喜正式揭曉！！');
+      renderAll();
+    }
+    function tryManualUnlock(cpKey) {
+      const inp = document.getElementById(`override-${cpKey}`), fb = document.getElementById(`override-fb-${cpKey}`);
+      if (!inp) return;
+      const val = inp.value.trim().toUpperCase();
+      if (val === CHECKPOINTS[cpKey].gmCode || val === GM_PIN) triggerArrival(cpKey);
+      else { fb.className = 'feedback-msg error'; fb.textContent = '❌ 支援解鎖碼唔啱呀！問 Cute Cute Mui 攞正確代碼吧～'; }
+    }
+
+    /* ============================================================
+       STAGE UNLOCKING & NAVIGATION
+       ============================================================ */
+    function isStageGamesCleared(stageId) {
+      return STAGES_META[stageId].games.every(g => state.solved[g]);
+    }
+    function isStageCleared(stageId) {
+      if (stageId === 0) return isStageGamesCleared(0);
+      if (stageId === 1) return state.arrived.stage1 && isStageGamesCleared(1);
+      if (stageId === 2) return state.arrived.stage2a && isStageGamesCleared(2);
+      if (stageId === 3) return state.arrived.stage3 && state.revealed.stage3 && isStageGamesCleared(3);
+      if (stageId === 4) return isStageGamesCleared(4);
+      if (stageId === 5) return state.arrived.stage5 && state.revealed.stage5 && isStageGamesCleared(5);
+      return false;
+    }
+    function recalcStageUnlocks() {
+      if (isStageCleared(0) && state.unlockedStage < 1) state.unlockedStage = 1;
+      if (isStageCleared(1) && state.unlockedStage < 2) state.unlockedStage = 2;
+      if (isStageCleared(2) && state.unlockedStage < 3) state.unlockedStage = 3;
+      if (isStageCleared(3) && state.unlockedStage < 4) state.unlockedStage = 4;
+      if (isStageCleared(4) && state.unlockedStage < 5) state.unlockedStage = 5;
+    }
+    function completeGame(gameId, reward, labelText) {
+      if (state.solved[gameId]) return;
+      state.solved[gameId] = true;
+      state.pieces += reward;
+      addFeed(`破關 ${labelText} (+${reward}💎)`);
+      recalcStageUnlocks();
+      saveState(true);
+      launchConfetti(70);
+      showToast(`🎉 通關！獲得 +${reward} Pieces 💎`);
+      renderAll();
+    }
+    function selectGameSlot(stageId, slotIdx) {
+      state.activeGameIdx[stageId] = slotIdx;
+      saveState();
+      renderCurrentStage();
+    }
+    function switchTab(tab) {
+      ['mission','vault','scrapbook','guide'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'vault') renderVault();
+      if (tab === 'scrapbook') renderScrapbook();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function selectStage(id) {
+      if (id > state.unlockedStage && !state.gmUnlocked) {
+        showToast('🔒 先完成前面關卡解鎖吧！（Cute Cute Mui 可按 🎀 GM 輸入 5200 預覽）');
+        return;
+      }
+      state.viewingStage = id;
+      saveState(true);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goNextFrom(stageId) {
+      const next = Math.min(5, stageId + 1);
+      if (state.unlockedStage < next) state.unlockedStage = next;
+      state.viewingStage = next;
+      saveState(true);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function renderAll() {
+      document.getElementById('hdr-pieces').textContent = state.pieces;
+      document.getElementById('btn-gm').classList.toggle('active', state.gmUnlocked);
+      document.getElementById('gm-ribbon').classList.toggle('visible', state.gmUnlocked && state.gmRibbonVisible);
+      document.getElementById('stamp-strip').innerHTML = STAGES_META.map(m => {
+        const d = isStageCleared(m.id), c = state.viewingStage === m.id, l = m.id > state.unlockedStage && !state.gmUnlocked;
+        return `<div class="stamp-node ${d?'done':''} ${c?'current':''} ${l?'locked':''}" onclick="selectStage(${m.id})" role="button" tabindex="0"><div class="stamp-circle">${d?m.stamp:l?'🔒':m.stamp}</div><div class="stamp-label">${m.short}</div></div>`;
+      }).join('');
+      renderCurrentStage();
+      renderVault();
+      renderScrapbook();
+      if (currentPos) updateRadarUI();
+    }
+
+    function renderGameStepper(stageId) {
+      const meta = STAGES_META[stageId];
+      const active = state.activeGameIdx[stageId] || 0;
+      return `
+        <div class="game-stepper">
+          ${meta.games.map((gid, i) => {
+            const done = state.solved[gid];
+            return `<button class="game-pill ${active === i ? 'active' : ''} ${done ? 'cleared' : ''}" onclick="selectGameSlot(${stageId},${i})">
+              <span>${done ? '✅' : active === i ? '🎯' : '🧩'} 試煉 ${i + 1}</span>
+              <span style="font-size:11px;opacity:.9">${meta.labels[i]}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderRadarBlock(cpKey, sub) {
+      const cp = CHECKPOINTS[cpKey];
+      return `
+        <div class="radar-panel">
+          <div style="font-size:12.5px;font-weight:900;color:var(--coral-deep)">📡 盲盒距離雷達 · ${cp.label}</div>
+          <div style="font-size:12px;color:var(--ink-soft);margin-top:2px">${sub}</div>
+          <div class="radar-dial-wrap">
+            <div class="radar-ring"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-pulse"></div>
+            <div id="radar-arrow" class="radar-arrow-box"><svg width="150" height="150" viewBox="0 0 160 160"><polygon points="80,10 90,34 80,28 70,34" fill="#F26B7A" stroke="#3A2A24" stroke-width="1.5"/></svg></div>
+            <div class="radar-center">🧭</div>
+          </div>
+          <div id="radar-dist" class="radar-dist">${currentPos ? '...' : '等待定位'}</div>
+          <div id="radar-heat" class="radar-heat">${currentPos ? '計算距離中...' : '按上方「開啟」啟動全自動 GPS'}</div>
+          <div><button class="btn btn-primary btn-full" onclick="startGpsTracking(true)">🧭 ${gpsWatchId !== null ? '重新校正實時 GPS' : '啟動全自動實時 GPS 雷達'}</button></div>
+          <div id="radar-meta" class="radar-meta">進入目標 ${cp.radius}m 範圍會自動解鎖！</div>
+          <details class="subtle-box" style="text-align:left">
+            <summary>🔑 室內／地鐵收唔到 GPS？輸入 Cute Cute Mui 支援碼</summary>
+            <div class="input-row">
+              <input id="override-${cpKey}" class="text-input" placeholder="輸入支援解鎖碼..." style="font-size:13px" />
+              <button class="btn btn-soft btn-sm" onclick="tryManualUnlock('${cpKey}')">解鎖</button>
+            </div>
+            <div id="override-fb-${cpKey}" class="feedback-msg"></div>
+          </details>
+        </div>
+      `;
+    }
+
+    function nextTrialBtn(stageId, slotIdx) {
+      const meta = STAGES_META[stageId];
+      const nextUnsolved = meta.games.findIndex((g, idx) => !state.solved[g] && idx !== slotIdx);
+      if (nextUnsolved !== -1) {
+        return `<button class="btn btn-gold btn-full" style="margin-top:10px" onclick="selectGameSlot(${stageId},${nextUnsolved})">➡️ 前往本關試煉 ${nextUnsolved + 1}：${meta.labels[nextUnsolved]}</button>`;
+      }
+      return '';
+    }
+
+    function hintFooter(gid, hintText) {
+      const hb = !!state.hintsUsed[gid];
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <span style="font-size:12px;color:var(--ink-muted)">已嘗試：${state.attempts[gid] || 0} 次</span>
+          <button class="btn btn-soft btn-sm" onclick="buyHint('${gid}', '${hintText.replace(/'/g, "\\'")}')">💡 ${hb ? '再睇提示' : '買提示 (-2 💎)'}</button>
+        </div>
+        <div id="${gid}-fb" class="feedback-msg ${hb ? 'hint' : ''}">${hb ? '💡 提示：' + hintText : ''}</div>
+      `;
+    }
+
+    function buyHint(gid, txt) {
+      if (!state.hintsUsed[gid]) {
+        if (state.pieces < 2) { showToast('💎 買提示要 2 Pieces！靠自己腦袋或者氹下 Cute Cute Mui 😜'); return; }
+        openConfirmDialog('💡 購買推理提示', '高難度模式：購買提示會消耗 2 顆 Pieces 💎！確定購買？', () => {
+          state.pieces -= 2; state.hintsUsed[gid] = true;
+          addFeed(`買咗 ${gid} 提示 (-2💎)`);
+          saveState(true); renderAll(); showToast('💡 已扣 2 Pieces 並顯示提示');
+        });
+      } else {
+        const fb = document.getElementById(`${gid}-fb`);
+        if (fb) { fb.className = 'feedback-msg hint'; fb.textContent = `💡 提示：${txt}`; }
+      }
+    }
+
+    /* ============================================================
+       RENDER ALL 6 STAGES × 3 GAMES = 18 INTERACTIVE GAMES!
+       ============================================================ */
+    function renderCurrentStage() {
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      if (ramenRaf) { cancelAnimationFrame(ramenRaf); ramenRaf = null; ramenRunning = false; }
+      const c = document.getElementById('stage-container'), s = state.viewingStage;
+      if (s === 0) c.innerHTML = buildStage0();
+      else if (s === 1) c.innerHTML = buildStage1();
+      else if (s === 2) c.innerHTML = buildStage2();
+      else if (s === 3) c.innerHTML = buildStage3();
+      else if (s === 4) { c.innerHTML = buildStage4(); startCheckoutCountdown(); }
+      else if (s === 5) c.innerHTML = buildStage5();
+    }
+
+    /* ---------- STAGE 0 (3 Games: Equation, Sequence 42, Memory Match) ---------- */
+    function buildStage0() {
+      const slot = state.activeGameIdx[0] || 0;
+      const doneAll = isStageGamesCleared(0);
+      let gameHtml = '';
+      if (slot === 0) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 食貨算式鎖</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">每個日本美食代表一個正整數，小心運算法則呀！</div>
+            <div class="eq-board"><div>🍜 ＋ 🍜 ＋ 🍜 ＝ 24</div><div>🍲 ＋ 🍜 ＝ 15</div><div>🍣 × 🍲 － 🍜 ＝ 27</div><div class="eq-final">🍜 ＋ 🍲 × 🍣 ＝ ❓</div></div>
+            ${state.solved.g0_1 ? `<div class="puzzle-solved-banner">✅ 破譯成功！🍜=8、🍲=7、🍣=5，先乘除後加減：8 + (7×5) = <strong>43</strong>！</div>${nextTrialBtn(0,0)}` : `
+              <div class="input-row"><input id="g0_1-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入最終數字..." /><button class="btn btn-primary" onclick="checkSimpleAns('g0_1','43','食貨算式鎖','75')">提交</button></div>
+              ${hintFooter('g0_1','計出 🍜=8、🍲=7、🍣=5，記住先乘除後加減！')}
+            `}
+          </div>`;
+      } else if (slot === 1) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 魔鬼數列密室</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">觀察生日車票上嘅神秘遞增規律，填出下一組數字！</div>
+            <div class="eq-board">
+              <div>🎫 2 ➔ 6 ➔ 12 ➔ 20 ➔ 30 ➔ <span style="color:var(--coral-deep)">❓</span></div>
+            </div>
+            ${state.solved.g0_2 ? `<div class="puzzle-solved-banner">✅ 破譯成功！相鄰差值每次 +2（+4, +6, +8, +10, +12），答案係 <strong>42</strong>！</div>${nextTrialBtn(0,1)}` : `
+              <div class="input-row"><input id="g0_2-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入下一個數字..." /><button class="btn btn-primary" onclick="checkSimpleAns('g0_2','42','魔鬼數列密室')">提交</button></div>
+              ${hintFooter('g0_2','計下每兩個相鄰數字之間差幾多：+4, +6, +8, +10，下一個要加幾多？')}
+            `}
+          </div>`;
+      } else {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🃏 試煉 ③ · 執喼記憶翻牌</span><span class="puzzle-reward">≤11次 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">配對全部 6 組生日必備圖案！（目前翻牌組數：<strong>${state.memFlips}</strong> 次）</div>
+            ${state.solved.g0_3 ? `<div class="puzzle-solved-banner">✅ 記憶力滿分！共用 ${state.memFlips} 次翻牌完成配對！</div>${nextTrialBtn(0,2)}` : `
+              <div class="mem-grid">
+                ${state.memDeck.map((ic, i) => {
+                  const isM = state.memMatched.includes(i), isO = memOpen.includes(i);
+                  return `<button class="mem-card ${isM ? 'matched' : isO ? 'open' : ''}" onclick="flipMemCard(${i})">${isM || isO ? ic : '🎁'}</button>`;
+                }).join('')}
+              </div>
+            `}
+          </div>`;
+      }
+      return `
+        <article class="journal-card">
+          <div class="card-tag">📍 Stage 0 · 起點：南昌港鐵站</div>
+          <h2 class="stage-title">起床密令：開啟生日大逃脫</h2>
+          <p class="stage-story">早安 <strong>Hin Hin 2.0</strong>！完成下面 <strong>3 個出發熱身試煉</strong>，就會解鎖唔劇透執喼清單同第一程搭車密令！</p>
+          ${renderGameStepper(0)}
+          ${gameHtml}
+          ${doneAll ? `
+            <div style="margin-top:12px">
+              <div style="font-size:14px;font-weight:900;margin-bottom:5px">🎒 唔劇透執喼 Check-list</div>
+              <div class="check-list">${PACKING_ITEMS.map((item,i)=>`<div class="check-item ${state.packing[i]?'checked':''}" onclick="toggleCheck('packing',${i})"><span>${state.packing[i]?'✅':'⬜'}</span><span>${item}</span></div>`).join('')}</div>
+              <button class="btn btn-mint btn-full" onclick="goNextFrom(0)">🚇 執齊行李！出發 Stage 1 營救隊友 →</button>
+            </div>` : ''}
+        </article>`;
+    }
+
+    function flipMemCard(idx) {
+      if (state.solved.g0_3 || memLock || state.memMatched.includes(idx) || memOpen.includes(idx)) return;
+      memOpen.push(idx);
+      renderCurrentStage();
+      if (memOpen.length === 2) {
+        state.memFlips++;
+        const [a, b] = memOpen;
+        if (state.memDeck[a] === state.memDeck[b]) {
+          state.memMatched.push(a, b);
+          memOpen = [];
+          if (state.memMatched.length === 12) {
+            const rw = state.memFlips <= 11 ? 2 : 1;
+            completeGame('g0_3', rw, '執喼記憶翻牌');
+          } else { saveState(); renderCurrentStage(); }
+        } else {
+          memLock = true;
+          setTimeout(() => { memOpen = []; memLock = false; renderCurrentStage(); }, 650);
+        }
+      }
+    }
+
+    /* ---------- STAGE 1 (GPS Baker Circle + 3 Games: Terence Logic, 369 Cards, Terence Quiz) ---------- */
+    function buildStage1() {
+      const arrived = state.arrived.stage1, slot = state.activeGameIdx[1] || 0;
+      let gameHtml = '';
+      if (slot === 0) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 林家謙曲目邏輯陣</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div class="clue-list">
+              <div>① 〈某種老朋友〉唔係第 1 格，亦唔係第 4 格。</div>
+              <div>② 〈一人之境〉喺〈神奇的糊塗魔藥〉嘅<strong>正左邊緊貼住</strong>。</div>
+              <div>③ 〈時光倒流一句話〉喺<strong>第 1 或 4 格</strong>，且同〈一人之境〉<strong>無相鄰</strong>。</div>
+              <div>④ 〈某種老朋友〉嘅格數<strong>大過</strong>〈時光倒流一句話〉。</div>
+            </div>
+            ${state.solved.g1_1 ? `<div class="puzzle-solved-banner">✅ 推理滿分！1.〈時光倒流一句話〉→ 2.〈某種老朋友〉→ 3.〈一人之境〉→ 4.〈神奇的糊塗魔藥〉！</div>${nextTrialBtn(1,0)}` : `
+              <div class="slot-grid">${[0,1,2,3].map(idx=>{const sid=state.terenceSlots[idx],sg=TERENCE_SONGS.find(x=>x.id===sid);return`<div class="slot-box ${state.selectedSlot===idx?'selected':''} ${sg?'filled':''}" onclick="clickTerenceSlot(${idx})"><span style="font-size:11px;font-weight:900;color:var(--ink-muted)">第 ${idx+1} 格</span><span style="font-size:12.5px;font-weight:800">${sg?'💿 '+sg.title:'點選放入'}</span></div>`;}).join('')}</div>
+              <div class="song-pool">${TERENCE_SONGS.map(sg=>`<button class="song-chip ${state.terenceSlots.includes(sg.id)?'used':''}" onclick="pickTerenceSong('${sg.id}')">💿 ${sg.title}</button>`).join('')}</div>
+              <button class="btn btn-primary btn-full" onclick="submitG1_1()">確認排序</button>
+              ${hintFooter('g1_1','線索③加④推出〈時光倒流一句話〉必喺第 1 格，所以〈一人之境〉只可以喺第 3 格！')}
+            `}
+          </div>`;
+      } else if (slot === 1) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 魔鬼紅白牌推理局</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">Cute Cute Mui 手上有 <strong>3 張 1–9 唔重複數字牌</strong>，由細到大排成 <strong>A &lt; B &lt; C</strong>：</div>
+            <div class="clue-list">
+              <div>🃏 線索 ①：三張牌加埋總和係 <strong>18</strong>（A + B + C = 18）。</div>
+              <div>🃏 線索 ②：最大張同最細張相差 <strong>6</strong>（C − A = 6）。</div>
+              <div>🃏 線索 ③：中間張 B 係雙數，而且剛好係最細張嘅 <strong>2 倍</strong>（B = 2A）。</div>
+            </div>
+            ${state.solved.g1_2 ? `<div class="puzzle-solved-banner">✅ 神推論！唯一組合係 <strong>3 · 6 · 9</strong>（3+6+9=18，9-3=6，6=2×3）！</div>${nextTrialBtn(1,1)}` : `
+              <div class="input-row"><input id="g1_2-in" type="number" inputmode="numeric" class="text-input" placeholder="由細到大輸入 3 位數（如 123）" /><button class="btn btn-primary" onclick="checkSimpleAns('g1_2','369','紅白牌推理局')">提交</button></div>
+              ${hintFooter('g1_2','把 B=2A 同 C=A+6 代入 A+B+C=18，即係 4A+6=18！')}
+            `}
+          </div>`;
+      } else {
+        const qs = state.quizStep.g1_3 || 0, curQ = QUIZ_G1_3[qs];
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🎵 試煉 ③ · 林家謙歌詞大考驗</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            ${state.solved.g1_3 ? `<div class="puzzle-solved-banner">✅ 真愛樂迷認證！3 題林家謙考題全部過關！</div>${nextTrialBtn(1,2)}` : `
+              <div style="font-size:12px;font-weight:800;color:var(--coral-deep);margin-bottom:4px">第 ${qs + 1} / 3 題</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:10px">${curQ.q}</div>
+              ${curQ.opts.map((opt, oi) => `<button class="quiz-opt" onclick="answerQuiz('g1_3',${oi})">${opt}</button>`).join('')}
+              <div id="g1_3-fb" class="feedback-msg"></div>
+            `}
+          </div>`;
+      }
+      return `
+        <article class="journal-card">
+          <div class="card-tag">🤝 Stage 1 · 營救神秘隊友</div>
+          <h2 class="stage-title">南昌站 ➔ 搵到 Cute Cute Mui 會合！</h2>
+          <div class="transit-box">
+            <div class="transit-title">🚇 盲盒公共交通指引（零的士！）</div>
+            <ol class="transit-steps">
+              <li>喺<strong>南昌港鐵站</strong>搭<strong>啡色線（屯馬綫）往烏溪沙方向</strong>。</li>
+              <li>數 <strong>4 個站</strong>落車行 <strong>B1 出口</strong>（或數 3 個站行 B1 出口），跟住雷達去會合！</li>
+            </ol>
+            <div class="no-taxi-note">🎧 車程可以一邊搭車一邊挑戰下面 3 個試煉！</div>
+          </div>
+          ${arrived ? `<div class="puzzle-solved-banner" style="margin-bottom:12px">📍 GPS 自動打卡成功！已抵達 <strong>${CHECKPOINTS.stage1.revealedName}</strong>！記得去「📸 拍立得」同 Cute Cute Mui 影張會合合照！</div>` : renderRadarBlock('stage1', '去到 Cute Cute Mui 屋企附近自動解鎖打卡！')}
+          ${renderGameStepper(1)}
+          ${gameHtml}
+          ${isStageCleared(1) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(1)">🚀 會合＋3 關全破！解鎖 Stage 2 神秘轉移 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成「GPS 打卡」＋「全部 3 個試煉」解鎖下一關！</div>`}
+        </article>`;
+    }
+
+    function clickTerenceSlot(idx){if(state.terenceSlots[idx]!==null&&state.selectedSlot===idx)state.terenceSlots[idx]=null;else state.selectedSlot=idx;saveState();renderCurrentStage();}
+    function pickTerenceSong(sid){const p=state.terenceSlots.indexOf(sid);if(p!==-1)state.terenceSlots[p]=null;state.terenceSlots[state.selectedSlot]=sid;const ne=state.terenceSlots.findIndex(x=>x===null);if(ne!==-1)state.selectedSlot=ne;saveState();renderCurrentStage();}
+    function submitG1_1(){const fb=document.getElementById('g1_1-fb');if(state.terenceSlots.some(x=>x===null)){fb.className='feedback-msg error';fb.textContent='⚠️ 請放滿全部 4 格歌曲先！';return;}state.attempts.g1_1++;if(TERENCE_SOLUTION.every((v,i)=>state.terenceSlots[i]===v)){completeGame('g1_1',state.attempts.g1_1<=2?2:1,'林家謙曲目邏輯陣');}else{state.mistakes++;saveState(true);fb.className='feedback-msg error';fb.textContent=`❌ 仲有線索未符合呀！（第 ${state.attempts.g1_1} 次嘗試）`;}}
+
+    /* ---------- STAGE 2 (GPS Diamond Hill + 3 Games: Bus 92 Cipher, 3x3 Lights Out, Mastermind) ---------- */
+    function buildStage2() {
+      const arrived = state.arrived.stage2a, slot = state.activeGameIdx[2] || 0;
+      let gameHtml = '';
+      if (slot === 0) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 巴士號碼法則</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">搵出 4 組食貨密碼轉成 2 位數嘅法則，破譯你要搭嘅 <strong>雙層巴士號碼</strong>！</div>
+            <div class="eq-board" style="font-size:14.5px">
+              <div>🍜2 · 🍣3 · 🍲4 ⟹ <strong>51</strong> &nbsp;|&nbsp; 🍜4 · 🍣2 · 🍲7 ⟹ <strong>65</strong></div>
+              <div>🍜1 · 🍣6 · 🍲9 ⟹ <strong>73</strong> &nbsp;|&nbsp; 🍜5 · 🍣3 · 🍲7 ⟹ <strong>84</strong></div>
+              <div class="eq-final">🍜 3 · 🍣 6 · 🍲 8 ⟹ ❓❓</div>
+            </div>
+            ${state.solved.g2_1 ? `<div class="puzzle-solved-banner">🚌 破譯成功！搭 <strong>KMB 92 號雙層巴士</strong>（坐上層睇山海風景，<strong>搭到總站落車</strong>）！車程上玩埋試煉 ② 同 ③！</div>${nextTrialBtn(2,0)}` : `
+              <div class="input-row"><input id="g2_1-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 2 位數巴士號碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g2_1','92','巴士號碼法則')">破譯</button></div>
+              ${hintFooter('g2_1','十位數係前面兩個相加（🍜+🍣），個位數係後面兩個相減（🍲-🍣）！')}
+            `}
+          </div>`;
+      } else if (slot === 1) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 3×3 蛋糕點燈矩陣</span><span class="puzzle-reward">≤5步 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">點任何一格會反轉<strong>自己＋上下左右相鄰格</strong>，將 <strong>全部 9 個蛋糕點著</strong>！</div>
+            <div class="candle-grid">${state.lights.map((lit,idx)=>`<button class="candle-cell ${lit?'lit':''}" onclick="toggleCandle(${idx})" ${state.solved.g2_2?'disabled':''}>${lit?'🎂':'🕯️'}</button>`).join('')}</div>
+            ${state.solved.g2_2 ? `<div class="puzzle-solved-banner">🎉 全燈點亮！（共用 ${state.lightsMoves} 步）空間思維一流！</div>${nextTrialBtn(2,1)}` : `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <span style="font-size:12px;font-weight:800;color:var(--ink-soft)">步數：${state.lightsMoves}</span>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-soft btn-sm" onclick="resetCandles()">↺ 重置</button>
+                  <button class="btn btn-soft btn-sm" onclick="buyHint('g2_2','從初始盤面只需按 3 格：左上角 → 右邊中間 → 下方中間！')">💡 ${state.hintsUsed.g2_2?'再睇提示':'買提示 (-2 💎)'}</button>
+                </div>
+              </div>
+              <div id="g2_2-fb" class="feedback-msg ${state.hintsUsed.g2_2?'hint':''}">${state.hintsUsed.g2_2?'💡 提示：從初始盤面只需按 3 格：左上角 → 右邊中間 → 下方中間！':''}</div>
+            `}
+          </div>`;
+      } else {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ③ · 日料密碼推理戰</span><span class="puzzle-reward">≤5次 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">6 款美食中選出 <strong>4 款唔重複</strong> 順序。🟢 位置＋美食全中 ｜ 🟡 美食啱但位置錯</div>
+            ${state.solved.g2_3 ? `<div class="puzzle-solved-banner">🎉 神推理破關！密碼係 <strong>${MM_SECRET.join(' ')}</strong>（共猜 ${state.mmHistory.length} 次）！</div>${nextTrialBtn(2,2)}` : `
+              <div class="mm-slots">${state.mmGuess.map((ic,i)=>`<div class="mm-slot ${ic?'filled':''}" onclick="clearMmSlot(${i})">${ic||`<span style="font-size:13px;color:var(--ink-muted)">#${i+1}</span>`}</div>`).join('')}</div>
+              <div class="mm-picker">${MM_ICONS.map(ic=>`<button class="mm-item" onclick="pickMmIcon('${ic}')">${ic}</button>`).join('')}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="submitMmGuess()">提交推理</button>
+                <button class="btn btn-soft btn-sm" onclick="buyHint('g2_3','第 1 位係拉麵 🍜，第 4 位係抹茶 🍵，中間兩個係打邊爐同壽司！')">💡 ${state.hintsUsed.g2_3?'再睇提示':'買提示 (-2 💎)'}</button>
+              </div>
+              <div id="g2_3-fb" class="feedback-msg ${state.hintsUsed.g2_3?'hint':''}">${state.hintsUsed.g2_3?'💡 提示：第 1 位係拉麵 🍜，第 4 位係抹茶 🍵，中間係打邊爐同壽司！':''}</div>
+              <div class="mm-history">${state.mmHistory.map((h,i)=>`<div class="mm-row"><span><strong>#${i+1}</strong> ${h.guess.join(' ')}</span><span><strong>🟢 ${h.bulls}</strong> &nbsp; <strong>🟡 ${h.cows}</strong></span></div>`).join('')}</div>
+            `}
+          </div>`;
+      }
+      return `
+        <article class="journal-card">
+          <div class="card-tag sky">🚌 Stage 2 · 神秘轉移大行動</div>
+          <h2 class="stage-title">盲盒交通：中轉站 ➔ 雙層巴士燒腦戰</h2>
+          <div class="transit-box">
+            <div class="transit-title">🚇 前往未知中轉站（零的士、唔劇透！）</div>
+            <ol class="transit-steps">
+              <li>由必嘉坊行約 5 分鐘到最近港鐵站（<strong>何文田站</strong>）。</li>
+              <li>搭<strong>啡色線（屯馬綫）往烏溪沙方向</strong>，<strong>數 4 個站落車</strong>行 <strong>C2 出口</strong> 去巴士總站！</li>
+              <li>破譯試煉 ① 拎出神秘雙層巴士號碼，上車搭到<strong>總站</strong>！</li>
+            </ol>
+          </div>
+          ${arrived ? `<div class="puzzle-solved-banner" style="margin-bottom:12px">📍 中轉巴士總站打卡成功！${state.solved.g2_1 ? '立即搭 <strong>92 號巴士</strong>上層出發！' : '快啲解開試煉 ① 睇搭幾號車！'}</div>` : renderRadarBlock('stage2a', '行到 C2 出口巴士總站附近就會自動解鎖！')}
+          ${renderGameStepper(2)}
+          ${gameHtml}
+          ${isStageCleared(2) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(2)">🌊 3 關全破！開啟 Stage 3 海風終極雷達 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成中轉站打卡＋巴士 3 大試煉，解鎖 Stage 3 終極 Staycation！</div>`}
+        </article>`;
+    }
+    function toggleCandle(idx){if(state.solved.g2_2)return;const r=Math.floor(idx/3),c=idx%3,t=[idx];if(r>0)t.push((r-1)*3+c);if(r<2)t.push((r+1)*3+c);if(c>0)t.push(r*3+c-1);if(c<2)t.push(r*3+c+1);t.forEach(i=>{state.lights[i]=state.lights[i]?0:1;});state.lightsMoves++;if(state.lights.every(x=>x===1)){completeGame('g2_2',state.lightsMoves<=5?2:1,'蛋糕點燈矩陣');}else{saveState();renderCurrentStage();}}
+    function resetCandles(){state.lights=[...LIGHTS_INITIAL];state.lightsMoves=0;saveState();renderCurrentStage();}
+    function pickMmIcon(ic){if(state.solved.g2_3)return;if(state.mmGuess.includes(ic)){const fb=document.getElementById('g2_3-fb');fb.className='feedback-msg error';fb.textContent='⚠️ 4 款美食唔重複㗎！';return;}const e=state.mmGuess.indexOf(null);if(e===-1)return;state.mmGuess[e]=ic;saveState();renderCurrentStage();}
+    function clearMmSlot(i){if(state.solved.g2_3)return;state.mmGuess[i]=null;saveState();renderCurrentStage();}
+    function submitMmGuess(){const fb=document.getElementById('g2_3-fb');if(state.mmGuess.some(x=>x===null)){fb.className='feedback-msg error';fb.textContent='⚠️ 請揀滿 4 款唔同美食先提交！';return;}let bulls=0,cows=0;state.mmGuess.forEach((g,i)=>{if(g===MM_SECRET[i])bulls++;else if(MM_SECRET.includes(g))cows++;});state.mmHistory.unshift({guess:[...state.mmGuess],bulls,cows});if(bulls===4){completeGame('g2_3',state.mmHistory.length<=5?2:1,'日料密碼推理戰');}else{state.mmGuess=[null,null,null,null];if(state.mmHistory.length>5)state.mistakes++;saveState(true);renderCurrentStage();}}
+
+    /* ---------- STAGE 3 (GPS WM Hotel + Wax Seal + 3 Staycation Games: Magic Square, Hotpot 25, Ramen Timer) ---------- */
+    function buildStage3() {
+      const arrived = state.arrived.stage3, revealed = state.revealed.stage3, slot = state.activeGameIdx[3] || 0;
+      let staycationGames = '';
+      if (revealed) {
+        let gHtml = '';
+        if (slot === 0) {
+          gHtml = `
+            <div class="puzzle-box">
+              <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 海景九宮魔方陣</span><span class="puzzle-reward">最高 +2 💎</span></div>
+              <div style="font-size:13px;color:var(--ink-soft)">填入剩餘 4 個數字（1–9 唔重複），令到<strong>每行、每列、兩條對角線加埋都係 15</strong>！</div>
+              <div class="magic-grid">
+                <div class="magic-cell">8</div>
+                <div class="magic-cell">${state.solved.g3_1 ? '1' : '<input id="ms-1" type="number" inputmode="numeric" class="magic-input" placeholder="?" />'}</div>
+                <div class="magic-cell">6</div>
+                <div class="magic-cell">${state.solved.g3_1 ? '3' : '<input id="ms-3" type="number" inputmode="numeric" class="magic-input" placeholder="?" />'}</div>
+                <div class="magic-cell">5</div>
+                <div class="magic-cell">${state.solved.g3_1 ? '7' : '<input id="ms-5" type="number" inputmode="numeric" class="magic-input" placeholder="?" />'}</div>
+                <div class="magic-cell">4</div>
+                <div class="magic-cell">${state.solved.g3_1 ? '9' : '<input id="ms-7" type="number" inputmode="numeric" class="magic-input" placeholder="?" />'}</div>
+                <div class="magic-cell">2</div>
+              </div>
+              ${state.solved.g3_1 ? `<div class="puzzle-solved-banner">✅ 完美魔方陣！上1、左3、右7、下9，八條線全部和等於 15！</div>${nextTrialBtn(3,0)}` : `
+                <button class="btn btn-primary btn-full" onclick="submitG3_1()">驗證九宮格</button>
+                ${hintFooter('g3_1','睇橫行同直行好快計到：第一行 8+?+6=15，所以上中係 1！')}
+              `}
+            </div>`;
+        } else if (slot === 1) {
+          const pickedSum = state.hotpotPicked.reduce((s, id) => s + (HOTPOT_ITEMS.find(x => x.id === id)?.w || 0), 0);
+          gHtml = `
+            <div class="puzzle-box">
+              <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 打邊爐神秤配重</span><span class="puzzle-reward">最高 +2 💎</span></div>
+              <div style="font-size:13px;color:var(--ink-soft)">
+                精準揀選 <strong>剛好 4 款配料</strong> 落鍋，必須包含 <strong>🥩 日本和牛</strong>，並令總能量剛好等於 <strong>25</strong>！
+              </div>
+              <div style="text-align:center;font-size:13px;font-weight:900;color:var(--coral-deep);margin:8px 0">
+                已揀：${state.hotpotPicked.length}/4 款 ｜ 目前能量：${pickedSum} / 25
+              </div>
+              <div class="hotpot-grid">
+                ${HOTPOT_ITEMS.map(it => {
+                  const pk = state.hotpotPicked.includes(it.id);
+                  return `<button class="hp-item ${pk ? 'picked' : ''}" onclick="toggleHotpot('${it.id}')" ${state.solved.g3_2?'disabled':''}><span>${it.label}</span><span>${it.w}</span></button>`;
+                }).join('')}
+              </div>
+              ${state.solved.g3_2 ? `<div class="puzzle-solved-banner">✅ 完美湯底配方！和牛(11) + 鮮蝦(8) + 娃娃菜(4) + 鳴門卷(2) = <strong>25</strong>！</div>${nextTrialBtn(3,1)}` : `
+                <button class="btn btn-primary btn-full" onclick="submitG3_2()">🔥 開火滾起打邊爐！</button>
+                ${hintFooter('g3_2','已經固定要揀 和牛(11)，即係剩低 3 款要加埋等於 14！')}
+              `}
+            </div>`;
+        } else {
+          gHtml = `
+            <div class="puzzle-box">
+              <div class="puzzle-head"><span class="puzzle-badge">🍜 試煉 ③ · 拉麵盲秒火候挑戰</span><span class="puzzle-reward">≤3次 +2 💎</span></div>
+              <div style="font-size:13px;color:var(--ink-soft)">
+                幫 Cute Cute Mui 煮一碗最彈牙嘅拉麵！按開始後計時器會喺 <strong>2.00 秒後隱藏</strong>，憑你嘅節奏感喺 <strong>3.50s – 4.20s</strong> 之間準時撈麵！
+              </div>
+              ${state.solved.g3_3 ? `<div class="puzzle-solved-banner">✅ 絕世彈牙拉麵達成！Cute Cute Mui 俾你 100 分！🍜💖</div>${nextTrialBtn(3,2)}` : `
+                <div class="ramen-stage">
+                  <div style="font-size:32px" id="ramen-emoji">🍜</div>
+                  <div id="ramen-clock" class="ramen-clock">${ramenLastVal !== null ? ramenLastVal.toFixed(2) + 's' : '0.00s'}</div>
+                  <div id="ramen-status" style="font-size:12.5px;font-weight:800;color:var(--ink-soft)">黃金彈牙區間：3.50s – 4.20s（2秒後盲數！）</div>
+                </div>
+                <button id="ramen-btn" class="btn btn-primary btn-full" onclick="toggleRamenTimer()">🔥 開始煮麵！</button>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:7px;text-align:center">已挑戰：${state.attempts.g3_3 || 0} 次</div>
+              `}
+            </div>`;
+        }
+        staycationGames = `
+          <div style="font-size:14px;font-weight:900;margin:14px 0 4px">🏖️ Staycation 房內／海旁 3 大情侶試煉</div>
+          ${renderGameStepper(3)}
+          ${gHtml}
+          ${isStageCleared(3) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(3)">☀️ 準備好第二日？解鎖 Stage 4（12:00 Check-out）→</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">同 Cute Cute Mui 喺房 Chill 住玩完 3 關就會解鎖 Day 2！</div>`}
+        `;
+      }
+      return `
+        <article class="journal-card">
+          <div class="card-tag mint">🌊 Stage 3 · 終極 Staycation 揭曉</div>
+          <h2 class="stage-title">${revealed ? '驚喜揭曉！Welcome to Staycation!' : arrived ? '你已經企喺驚喜門口啦！' : '最後 400 米：跟住海風雷達行！'}</h2>
+          ${!arrived ? `
+            <p class="stage-story">92 號巴士落總站後，<strong>唔准睇地圖</strong>！跟住海風距離雷達沿住海旁行約 4–5 分鐘，到達門口自動解鎖！</p>
+            ${renderRadarBlock('stage3', '行到神秘酒店門口就會觸發煙花揭曉！')}
+          ` : !revealed ? `
+            <div class="envelope-seal" onclick="openMysteryEnvelope('stage3')" role="button" tabindex="0">
+              <div class="wax-btn">💌</div>
+              <div style="font-size:17px;font-weight:900;color:var(--coral-deep);margin-bottom:4px">📍 已抵達神秘海邊座標！</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:10px">抬頭望下眼前風景，再輕按火漆印章拆開你嘅兩日一夜生日驚喜！</div>
+              <span class="btn btn-primary btn-sm">✨ 輕按拆開 Staycation 驚喜信封</span>
+            </div>
+          ` : `
+            <div class="reveal-card">
+              <div style="font-size:36px">🎉🌊🎂✨</div>
+              <div style="font-size:12px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em">DESTINATION UNLOCKED</div>
+              <div class="reveal-big">${SECRET.hotelName}</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-bottom:10px">Hin Hin 2.0 兩日一夜 <strong>${SECRET.hotelArea}</strong> 正式 Check-in！</div>
+              <div style="background:#FFF;border:1.5px dashed var(--coral);border-radius:13px;padding:11px;text-align:left;font-size:13px;color:var(--ink)">
+                <div style="font-weight:900;color:var(--coral-deep);margin-bottom:3px">💌 Cute Cute Mui 嘅 Day 1 小紙條：</div>
+                Happy Birthday Hin Hin 2.0！辛苦你由南昌一路破關過嚟～今晚唔使趕車，喺度睇海聽林家謙慢慢 Chill，聽日 12:00 Check-out 仲有第二日大結局等緊你！💖
+              </div>
+            </div>
+            ${staycationGames}
+          `}
+        </article>`;
+    }
+
+    function submitG3_1() {
+      const a = (document.getElementById('ms-1')?.value || '').trim();
+      const b = (document.getElementById('ms-3')?.value || '').trim();
+      const c = (document.getElementById('ms-5')?.value || '').trim();
+      const d = (document.getElementById('ms-7')?.value || '').trim();
+      const fb = document.getElementById('g3_1-fb');
+      state.attempts.g3_1++;
+      if (a === '1' && b === '3' && c === '7' && d === '9') {
+        completeGame('g3_1', state.attempts.g3_1 <= 2 ? 2 : 1, '海景九宮魔方陣');
+      } else {
+        state.mistakes++; saveState(true);
+        fb.className = 'feedback-msg error';
+        fb.textContent = '❌ 未全部加埋等於 15 呀！再檢查每一行同每一列～';
+      }
+    }
+    function toggleHotpot(id) {
+      if (state.solved.g3_2) return;
+      const idx = state.hotpotPicked.indexOf(id);
+      if (idx !== -1) state.hotpotPicked.splice(idx, 1);
+      else if (state.hotpotPicked.length < 4) state.hotpotPicked.push(id);
+      else showToast('最多只可以揀 4 款配料，先取消一款啦！');
+      saveState(); renderCurrentStage();
+    }
+    function submitG3_2() {
+      const fb = document.getElementById('g3_2-fb');
+      const sum = state.hotpotPicked.reduce((s, id) => s + (HOTPOT_ITEMS.find(x => x.id === id)?.w || 0), 0);
+      state.attempts.g3_2++;
+      if (state.hotpotPicked.length === 4 && state.hotpotPicked.includes('wagyu') && sum === 25) {
+        completeGame('g3_2', state.attempts.g3_2 <= 2 ? 2 : 1, '打邊爐神秤配重');
+      } else {
+        state.mistakes++; saveState(true);
+        fb.className = 'feedback-msg error';
+        fb.textContent = !state.hotpotPicked.includes('wagyu') ? '🥩 必須包含日本和牛呀！' : state.hotpotPicked.length !== 4 ? '⚠️ 必須剛好揀 4 款配料！' : `❌ 目前能量係 ${sum}，目標要剛好 25！`;
+      }
+    }
+    function toggleRamenTimer() {
+      const btn = document.getElementById('ramen-btn'), clk = document.getElementById('ramen-clock'), st = document.getElementById('ramen-status');
+      if (!ramenRunning) {
+        ramenRunning = true; ramenStartTs = performance.now();
+        if (btn) { btn.textContent = '🥢 準時撈麵！！'; btn.className = 'btn btn-gold btn-full'; }
+        if (st) st.textContent = '🔥 滾緊啦！2.00 秒後會隱藏數字，心入面默數！';
+        const loop = () => {
+          if (!ramenRunning) return;
+          const el = (performance.now() - ramenStartTs) / 1000;
+          if (clk) clk.textContent = el < 2.0 ? el.toFixed(2) + 's' : '?.?? s 🙈';
+          ramenRaf = requestAnimationFrame(loop);
+        };
+        ramenRaf = requestAnimationFrame(loop);
+      } else {
+        ramenRunning = false;
+        if (ramenRaf) cancelAnimationFrame(ramenRaf);
+        const sec = (performance.now() - ramenStartTs) / 1000;
+        ramenLastVal = sec;
+        state.attempts.g3_3++;
+        if (sec >= 3.50 && sec <= 4.20) {
+          completeGame('g3_3', state.attempts.g3_3 <= 3 ? 2 : 1, `拉麵火候挑戰(${sec.toFixed(2)}s)`);
+        } else {
+          if (state.attempts.g3_3 > 3) state.mistakes++;
+          saveState(true);
+          renderCurrentStage();
+          showToast(sec < 3.50 ? `⏱️ ${sec.toFixed(2)}s 太早撈啦，啲麵仲硬！再試！` : `⏱️ ${sec.toFixed(2)}s 過咗火候，啲麵淋咗少少！再試！`);
+        }
+      }
+    }
+
+    /* ---------- STAGE 4 (Day 2 12:00 Checkout + Spinner + 3 Games: Liars Box, Caesar RAMEN, Couple Quiz) ---------- */
+    function buildStage4() {
+      const slot = state.activeGameIdx[4] || 0, pick = state.afternoonPick;
+      let gameHtml = '';
+      if (slot === 0) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 真話與謊言禮盒</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">只有 <strong>1 個盒</strong> 藏住晚上晚餐密令，而且 4 張紙條入面<strong>只有 1 張講真話，其餘 3 張講大話</strong>！</div>
+            ${state.solved.g4_1 ? `<div class="puzzle-solved-banner" style="margin-top:9px">✅ 完美推論！答案係 <strong>💚 薄荷盒</strong>（只得星空盒講真話）！</div>${nextTrialBtn(4,0)}` : `
+              <div class="box-grid">
+                <button class="gift-box pink" onclick="submitG4_1('pink')"><div class="gift-box-title">🩷 粉紅盒</div><div class="gift-box-quote">「密令喺<strong>粉紅盒</strong>入面。」</div></button>
+                <button class="gift-box mint" onclick="submitG4_1('mint')"><div class="gift-box-title">💚 薄荷盒</div><div class="gift-box-quote">「密令<strong>唔喺薄荷盒</strong>。」</div></button>
+                <button class="gift-box cream" onclick="submitG4_1('cream')"><div class="gift-box-title">💛 奶油盒</div><div class="gift-box-quote">「密令喺<strong>星空盒</strong>入面。」</div></button>
+                <button class="gift-box sky" onclick="submitG4_1('sky')"><div class="gift-box-title">💙 星空盒</div><div class="gift-box-quote">「密令<strong>唔喺粉紅盒</strong>。」</div></button>
+              </div>
+              ${hintFooter('g4_1','逐個假設密令喺邊個盒，數下有幾張紙條變真話——得 1 個情況剛好得 1 張真話！')}
+            `}
+          </div>`;
+      } else if (slot === 1) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 壽司迴轉凱撒密碼</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">迴轉壽司碟上有一組加密英文單字！規則係每個字母向後推 3 格（A→D、B→E、C→F；例如 CAT → FDW）。請將加密字<strong>還原成原本嘅美食英文</strong>：</div>
+            <div class="eq-board"><div class="eq-final" style="letter-spacing:.18em">🍣 U · D · P · H · Q</div></div>
+            ${state.solved.g4_2 ? `<div class="puzzle-solved-banner">✅ 破譯成功！每個字母倒退 3 格就係你哋最愛嘅 <strong>RAMEN</strong> 🍜！</div>${nextTrialBtn(4,1)}` : `
+              <div class="input-row"><input id="g4_2-in" class="text-input" placeholder="輸入 5 個英文字母..." style="text-transform:uppercase" /><button class="btn btn-primary" onclick="checkSimpleAns('g4_2','RAMEN','壽司凱撒密碼')">破譯</button></div>
+              ${hintFooter('g4_2','U 退 3 格係 R，D 退 3 格係 A……係一種你哋超鍾意食嘅日本麵！')}
+            `}
+          </div>`;
+      } else {
+        const qs = state.quizStep.g4_3 || 0, curQ = QUIZ_G4_3[qs];
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">💖 試煉 ③ · 情侶默契大考驗</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            ${state.solved.g4_3 ? `<div class="puzzle-solved-banner">✅ 100% 默契認證！果然最了解 Cute Cute Mui！</div>${nextTrialBtn(4,2)}` : `
+              <div style="font-size:12px;font-weight:800;color:var(--coral-deep);margin-bottom:4px">第 ${qs + 1} / 3 題</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:10px">${curQ.q}</div>
+              ${curQ.opts.map((opt, oi) => `<button class="quiz-opt" onclick="answerQuiz('g4_3',${oi})">${opt}</button>`).join('')}
+              <div id="g4_3-fb" class="feedback-msg"></div>
+            `}
+          </div>`;
+      }
+      return `
+        <article class="journal-card">
+          <div class="card-tag gold">☀️ Stage 4 · Day 2 早安任務</div>
+          <h2 class="stage-title">12:00 Check-out ＋ 下午自由盲盒</h2>
+          <div class="countdown-box">
+            <div style="font-size:12px;font-weight:800;color:var(--ink-soft)">⏰ 距離今日 12:00 Check-out 仲有</div>
+            <div id="checkout-countdown" class="countdown-time">--:--:--</div>
+          </div>
+          <div class="check-list">${CHECKOUT_ITEMS.map((item,i)=>`<div class="check-item ${state.checkout[i]?'checked':''}" onclick="toggleCheck('checkout',${i})"><span>${state.checkout[i]?'✅':'⬜'}</span><span>${item}</span></div>`).join('')}</div>
+          ${renderGameStepper(4)}
+          ${gameHtml}
+          <div class="journal-card dashed" style="margin:12px 0;padding:13px">
+            <div class="card-tag berry">🎲 12:00–17:00 下午未定行程扭蛋機</div>
+            <div class="spinner-display" id="spinner-display">
+              ${pick ? `<div style="font-size:28px">${pick.emoji}</div><div style="font-size:14.5px;font-weight:900">${pick.title}</div><div style="font-size:12px;color:var(--ink-soft)">${pick.desc}</div>` : `<div style="font-size:24px">🎁</div><div style="font-size:13px;font-weight:800;color:var(--ink-muted)">按下方抽一個下晝拍拖靈感！</div>`}
+            </div>
+            <button class="btn btn-gold btn-full" onclick="spinAfternoonIdea()">🎲 抽一個下午探險靈感！</button>
+          </div>
+          ${isStageCleared(4) ? `<button class="btn btn-primary btn-full" onclick="goNextFrom(4)">🌆 3 關全破！出發 18:00 神秘晚餐 Stage 5 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成 Day 2 全部 3 個試煉就會解鎖 18:00 晚餐終極章！</div>`}
+        </article>`;
+    }
+
+    function submitG4_1(choice) {
+      const fb = document.getElementById('g4_1-fb'); state.attempts.g4_1++;
+      if (choice === 'mint') completeGame('g4_1', state.attempts.g4_1 === 1 ? 2 : 1, '真話與謊言禮盒');
+      else { state.mistakes++; saveState(true); fb.className = 'feedback-msg error'; fb.textContent = '😈 唔啱呀！呢個情況會有超過 1 張紙條講真話㗎！'; }
+    }
+    function startCheckoutCountdown() {
+      const tick = () => {
+        const el = document.getElementById('checkout-countdown'); if (!el) return;
+        const now = new Date(), t = new Date(now); t.setHours(12,0,0,0);
+        const diff = t - now;
+        if (diff <= 0) { el.textContent = '12:00 TIME UP!'; return; }
+        el.textContent = `${String(Math.floor(diff/3600000)).padStart(2,'0')}:${String(Math.floor((diff%3600000)/60000)).padStart(2,'0')}:${String(Math.floor((diff%60000)/1000)).padStart(2,'0')}`;
+      };
+      tick(); countdownTimer = setInterval(tick, 1000);
+    }
+    function spinAfternoonIdea() {
+      const d = document.getElementById('spinner-display'); let f = 0;
+      const iv = setInterval(() => {
+        const r = AFTERNOON_IDEAS[Math.floor(Math.random() * AFTERNOON_IDEAS.length)];
+        if (d) d.innerHTML = `<div style="font-size:28px">${r.emoji}</div><div style="font-size:14.5px;font-weight:900">${r.title}</div>`;
+        if (++f >= 8) { clearInterval(iv); state.afternoonPick = AFTERNOON_IDEAS[Math.floor(Math.random() * AFTERNOON_IDEAS.length)]; saveState(); renderCurrentStage(); launchConfetti(35); }
+      }, 80);
+    }
+
+    /* ---------- STAGE 5 (18:00 Sugar+ Finale + 3 Games: 3E Cipher, 3x3 Max Path 27, 2967 Vault) ---------- */
+    function buildStage5() {
+      const arrived = state.arrived.stage5, revealed = state.revealed.stage5, slot = state.activeGameIdx[5] || 0;
+      const solvedTotal = ALL_GAME_IDS.filter(k => state.solved[k]).length;
+      const rank = state.mistakes <= 3 ? 'S 級魔鬼大腦 👑' : state.mistakes <= 8 ? 'A 級神級偵探 🌟' : 'B 級可愛壽星 🎂';
+      let gameHtml = '';
+      if (slot === 0) {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 終極天秤方程</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">設正整數 <strong>X</strong>＝藍色線要搭站數；<strong>Y</strong>＝出口字母序號（A=1, B=2, C=3, D=4, E=5…）：</div>
+            <div class="eq-board"><div>X ＋ Y ＝ 8 <span style="font-size:11.5px;color:var(--ink-muted)">(2日 + 6點)</span></div><div>Y² － X² ＝ 16</div><div class="eq-final">輸入「站數＋出口字母」（如 2B）</div></div>
+            ${state.solved.g5_1 ? `<div class="puzzle-solved-banner">🚇 破譯成功！<strong>3 個站、E 出口</strong>！藍色線往堅尼地城方向數 3 站落車，行 E 出口上地面跟住終極雷達行 3 分鐘！</div>${nextTrialBtn(5,0)}` : `
+              <div class="input-row"><input id="g5_1-in" class="text-input" placeholder="例如 2B..." style="text-transform:uppercase" /><button class="btn btn-primary" onclick="checkSimpleAns('g5_1','3E','終極天秤方程')">破譯</button></div>
+              ${hintFooter('g5_1','平方差 Y²-X²=(Y-X)(Y+X)=16，因為 Y+X=8，所以 Y-X=2！')}
+            `}
+          </div>`;
+      } else if (slot === 1) {
+        const trace = state.pathTrace, head = trace[trace.length - 1], hr = Math.floor(head / 3), hc = head % 3;
+        const curSum = trace.reduce((s, i) => s + PATH_MATRIX[i], 0);
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ② · 魔鬼迷宮最高分路徑</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">由左上角（3）走到右下角（5），每步<strong>只可以向右 (→) 或向下 (↓)</strong>！搵出全場<strong>最高總分</strong>嘅完美路線！</div>
+            <div style="text-align:center;font-size:13px;font-weight:900;color:var(--coral-deep);margin:6px 0">目前累計分數：${curSum} 分</div>
+            <div class="path-grid">
+              ${PATH_MATRIX.map((val, idx) => {
+                const r = Math.floor(idx / 3), c = idx % 3;
+                const isHead = idx === head, isVis = trace.includes(idx);
+                const isAvail = !state.solved.g5_2 && ((r === hr + 1 && c === hc) || (r === hr && c === hc + 1));
+                return `<button class="path-cell ${isHead ? 'head' : isVis ? 'visited' : isAvail ? 'avail' : ''}" onclick="stepPath(${idx})">${val}${idx === 0 ? '<span style="font-size:9px">起點</span>' : idx === 8 ? '<span style="font-size:9px">終點</span>' : ''}</button>`;
+              }).join('')}
+            </div>
+            ${state.solved.g5_2 ? `<div class="puzzle-solved-banner">✅ 完美最優解！最高分路線 <strong>3 → 6 → 4 → 9 → 5 = 27 分</strong>！</div>${nextTrialBtn(5,1)}` : `
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <button class="btn btn-soft btn-sm" onclick="resetPath()">↺ 重新行過</button>
+                <button class="btn btn-soft btn-sm" onclick="buyHint('g5_2','試下先一路向下行去搶左下角嘅 6、4 同 9！')">💡 ${state.hintsUsed.g5_2?'再睇提示':'買提示 (-2 💎)'}</button>
+              </div>
+              <div id="g5_2-fb" class="feedback-msg ${state.hintsUsed.g5_2?'hint':''}">${state.hintsUsed.g5_2?'💡 提示：先一路向下行去搶 6、4 同 9！':''}</div>
+            `}
+          </div>`;
+      } else {
+        gameHtml = `
+          <div class="puzzle-box">
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ③ · 兩日回憶終極 4 位數金庫</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">結合呢兩日嘅關鍵數字，輸入 <strong>4 位數終極密碼（D1 D2 D3 D4）</strong>：</div>
+            <div class="clue-list">
+              <div>🔐 <strong>D1</strong> ＝ 今次 Staycation 嘅總日數</div>
+              <div>🔐 <strong>D2</strong> ＝ 晚餐時間 18:00 嘅 1 同 8 相加</div>
+              <div>🔐 <strong>D3</strong> ＝ 退房時間 12 點除以 D1</div>
+              <div>🔐 <strong>D4</strong> ＝ 琴日搭嘅神秘雙層巴士（92 號）兩個數字相減</div>
+            </div>
+            ${state.solved.g5_3 ? `<div class="puzzle-solved-banner">✅ 終極金庫解鎖！<strong>2 · 9 · 6 · 7</strong>！準備好拆開 18:00 生日慶功宴！</div>${nextTrialBtn(5,2)}` : `
+              <div class="input-row"><input id="g5_3-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 4 位數密碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g5_3','2967','終極4位數金庫')">開金庫</button></div>
+              ${hintFooter('g5_3','D1=2、D2=1+8=9、D3=12÷2=6、D4=9-2=7！')}
+            `}
+          </div>`;
+      }
+
+      return `
+        <article class="journal-card">
+          <div class="card-tag">🕯️ Stage 5 · 最終章 18:00 神秘生日晚餐</div>
+          <h2 class="stage-title">${revealed ? '大結局通關！生日慶功宴！' : arrived ? '已抵達 18:00 慶功宴門口！' : '18:00 秘密晚餐：終極 3 試煉＋盲盒導航'}</h2>
+          ${!arrived ? `
+            <div class="transit-box">
+              <div class="transit-title">🚌 盲盒公共交通指引（建議 16:45 出發）</div>
+              <ol class="transit-steps">
+                <li>酒店外搭 <strong>101M 綠色小巴</strong>（或酒店免費穿梭巴士）去到終點港鐵站。</li>
+                <li>搭<strong>紫色線（將軍澳綫）往北角方向</strong>，搭到<strong>終點站（5 個站）</strong>落車。</li>
+                <li>對面月台轉<strong>藍色線（港島綫）往堅尼地城方向</strong> — 解開試煉 ① 拎出站數同出口！</li>
+              </ol>
+            </div>
+            ${renderGameStepper(5)}
+            ${gameHtml}
+            ${state.solved.g5_1 ? renderRadarBlock('stage5', '行出 E 出口跟住箭咀行約 3 分鐘，抵達自動解鎖 18:00 慶功宴！') : ''}
+          ` : !revealed ? `
+            <div class="envelope-seal" onclick="openMysteryEnvelope('stage5')" role="button" tabindex="0">
+              <div class="wax-btn">🕯️</div>
+              <div style="font-size:17px;font-weight:900;color:var(--coral-deep);margin-bottom:4px">📍 已抵達 18:00 神秘慶功宴門口！</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:10px">最後一道火漆印章！輕按拆開大結局信封，揭曉慶功地點同拎走你嘅兩日通關證書！</div>
+              <span class="btn btn-primary btn-sm">🎂 輕按拆開大結局慶功信封</span>
+            </div>
+          ` : `
+            <div class="reveal-card">
+              <div style="font-size:38px">🎂🕯️🥂🎊</div>
+              <div style="font-size:12px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em">GRAND FINALE UNLOCKED · 18:00</div>
+              <div class="reveal-big">${SECRET.dinnerPlace}</div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);margin:6px 0 12px">🏆 Hin Hin 2.0 兩日一夜 18 關大逃脫圓滿達成！</div>
+              <div class="stat-mini-grid">
+                <div class="stat-mini"><div class="val">💎 ${state.pieces}</div><div class="lbl">現有 Pieces</div></div>
+                <div class="stat-mini"><div class="val">${solvedTotal}/18</div><div class="lbl">已破試煉</div></div>
+                <div class="stat-mini"><div class="val" style="font-size:13px">${rank}</div><div class="lbl">頭腦評級</div></div>
+              </div>
+              <div style="background:#FFF;border:1.5px dashed var(--coral);border-radius:14px;padding:12px;text-align:left;font-size:13.5px;color:var(--ink);margin-top:11px">
+                <div style="font-weight:900;color:var(--coral-deep);margin-bottom:4px">💌 Cute Cute Mui 終極生日祝福：</div>
+                Happy Birthday Hin Hin 2.0！呢兩日同你一齊搭車、睇海、玩哂 18 關解謎超開心！新一年繼續一齊聽林家謙、食勻最正嘅日本菜、拉麵同打邊爐，今晚喺 ${SECRET.dinnerShort} 好好食餐生日飯啦～Love you!! 💖🎂
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn btn-gold" style="flex:1" onclick="switchTab('vault')">💎 去兌換庫用埋 Pieces</button>
+                <button class="btn btn-mint" style="flex:1" onclick="switchTab('scrapbook')">📸 睇返拍立得相簿</button>
+              </div>
+            </div>
+            ${!isStageGamesCleared(5) ? `<div style="margin-top:12px"><div style="font-size:13px;font-weight:800;color:var(--ink-soft)">仲有剩餘試煉可以繼續破關儲埋最後 Pieces：</div>${renderGameStepper(5)}${gameHtml}</div>` : ''}
+          `}
+        </article>`;
+    }
+
+    function stepPath(idx) {
+      if (state.solved.g5_2) return;
+      const trace = state.pathTrace, head = trace[trace.length - 1], hr = Math.floor(head / 3), hc = head % 3;
+      const r = Math.floor(idx / 3), c = idx % 3;
+      if (!((r === hr + 1 && c === hc) || (r === hr && c === hc + 1))) return;
+      trace.push(idx);
+      if (idx === 8) {
+        const sum = trace.reduce((s, i) => s + PATH_MATRIX[i], 0);
+        state.attempts.g5_2++;
+        if (sum === 27) {
+          completeGame('g5_2', state.attempts.g5_2 <= 2 ? 2 : 1, '迷宮最高分路徑');
+        } else {
+          state.mistakes++; saveState(true); renderCurrentStage();
+          showToast(`你拎到 ${sum} 分，但仲有條更高分嘅路線呀！按「重新行過」再試！`);
+        }
+      } else { saveState(); renderCurrentStage(); }
+    }
+    function resetPath() { state.pathTrace = [0]; saveState(); renderCurrentStage(); }
+
+    /* ---------- SHARED PUZZLE VALIDATORS ---------- */
+    function checkSimpleAns(gid, expected, label, trapVal = null) {
+      const inp = document.getElementById(`${gid}-in`), fb = document.getElementById(`${gid}-fb`);
+      const val = (inp?.value || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!val) return;
+      state.attempts[gid] = (state.attempts[gid] || 0) + 1;
+      if (val === expected) {
+        completeGame(gid, state.attempts[gid] <= 2 ? 2 : 1, label);
+      } else {
+        state.mistakes++; saveState(true);
+        if (fb) {
+          fb.className = 'feedback-msg error';
+          fb.textContent = trapVal && val === trapVal ? '😈 中咗魔鬼陷阱啦！記住先乘除後加減呀！' : `❌ 唔係 ${val} 呀～再細心諗下！（已嘗試 ${state.attempts[gid]} 次）`;
+        }
+      }
+    }
+
+    function answerQuiz(gid, optIdx) {
+      const bank = gid === 'g1_3' ? QUIZ_G1_3 : QUIZ_G4_3;
+      const qs = state.quizStep[gid] || 0, fb = document.getElementById(`${gid}-fb`);
+      state.attempts[gid] = (state.attempts[gid] || 0) + 1;
+      if (optIdx === bank[qs].ans) {
+        if (qs + 1 >= bank.length) {
+          completeGame(gid, state.attempts[gid] <= 4 ? 2 : 1, gid === 'g1_3' ? '林家謙歌詞考驗' : '情侶默契大考驗');
+        } else {
+          state.quizStep[gid] = qs + 1;
+          saveState(); renderCurrentStage();
+          showToast('✅ 答啱！進入下一題～');
+        }
+      } else {
+        state.mistakes++; saveState(true);
+        if (fb) { fb.className = 'feedback-msg error'; fb.textContent = '❌ 唔係呢個答案呀！再揀過～'; }
+      }
+    }
+
+    function toggleCheck(g, i) { state[g][i] = !state[g][i]; saveState(); renderCurrentStage(); }
+
+    /* ---------- REWARD VAULT, SCRAPBOOK & WHATSAPP BACKUP ---------- */
+    function renderVault() {
+      const sc = ALL_GAME_IDS.filter(k => state.solved[k]).length;
+      document.getElementById('vault-pieces').textContent = state.pieces;
+      document.getElementById('vault-solved').textContent = `${sc}/18`;
+      document.getElementById('vault-mistakes').textContent = state.mistakes;
+      document.getElementById('vault-list').innerHTML = REWARDS.map(r => {
+        const rd = state.redeemed.includes(r.id), ok = state.pieces >= r.cost, pct = Math.min(100, Math.round(state.pieces / r.cost * 100));
+        return `<div class="vault-card ${rd?'redeemed':''}"><div class="vault-top"><div><div style="font-size:14.5px;font-weight:900">${r.icon} ${r.title}</div><div style="font-size:12px;color:var(--ink-soft);margin-top:2px">${r.desc}</div></div><span class="vault-cost">💎 ${r.cost}</span></div>${rd ? `<div style="font-size:12.5px;font-weight:900;color:var(--mint-deep)">✅ 已兌換！出示俾 Cute Cute Mui 兌現！</div>` : `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:11.5px;font-weight:700;color:var(--ink-muted)">${ok ? '✨ 夠 Pieces 兌換！但諗清楚留唔留嚟換 34💎 終極大獎？' : `仲差 ${r.cost - state.pieces} Pieces`}</span><button class="btn ${ok?'btn-primary':'btn-soft'} btn-sm" ${ok?'':'disabled'} onclick="redeemReward('${r.id}')">${ok?'立即兌換':'未夠分'}</button></div>`}</div>`;
+      }).join('');
+    }
+    function redeemReward(id) {
+      const r = REWARDS.find(x => x.id === id);
+      if (!r || state.redeemed.includes(id) || state.pieces < r.cost) return;
+      openConfirmDialog('🎁 確認兌換特權', `確定消耗 💎 ${r.cost} Pieces 兌換「${r.title}」？\n扣除後唔可以反悔㗎！`, () => {
+        state.pieces -= r.cost; state.redeemed.push(id);
+        addFeed(`兌換咗特權：${r.title}`);
+        saveState(true); launchConfetti(95); showToast(`🎉 成功兌換：${r.title}！`); renderAll();
+      });
+    }
+    function redeemBonusCode() {
+      const inp = document.getElementById('bonus-code-input'), fb = document.getElementById('bonus-feedback'), code = (inp.value || '').trim().toUpperCase();
+      if (!code) return;
+      const b = BONUS_CODES[code];
+      if (!b) { fb.className = 'feedback-msg error'; fb.textContent = '❌ 無效加分碼！問 Cute Cute Mui 攞秘密代碼啦～'; return; }
+      if (state.usedBonus.includes(code)) { fb.className = 'feedback-msg error'; fb.textContent = '⚠️ 呢個秘密加分碼用過一次啦！'; return; }
+      state.usedBonus.push(code); state.pieces += b.pieces; inp.value = '';
+      addFeed(`使用秘密加分碼 ${code} (+${b.pieces}💎)`);
+      saveState(true); launchConfetti(60); renderAll();
+      const fb2 = document.getElementById('bonus-feedback'); fb2.className = 'feedback-msg ok'; fb2.textContent = b.msg;
+      showToast(b.msg);
+    }
+
+    function renderScrapbook() {
+      document.getElementById('passport-stamps-grid').innerHTML = STAGES_META.map(m => {
+        const d = isStageCleared(m.id);
+        return `<div style="background:${d?'var(--mint-soft)':'#FAF3EC'};border:1.8px ${d?'solid var(--mint)':'dashed var(--border-strong)'};border-radius:14px;padding:9px 5px;text-align:center;opacity:${d?1:.6}"><div style="font-size:21px">${d?m.stamp:'⬜'}</div><div style="font-size:11px;font-weight:800;color:${d?'var(--mint-deep)':'var(--ink-muted)'};margin-top:2px">${m.stampLabel}</div></div>`;
+      }).join('');
+      const wall = document.getElementById('polaroid-wall');
+      wall.innerHTML = state.polaroids.length === 0
+        ? `<div class="polaroid"><div class="polaroid-placeholder"><span style="font-size:30px">📷</span><span>仲未有合照呀！</span><span style="font-size:11.5px;font-weight:600">會合咗 Cute Cute Mui 記得影返張！</span></div><div class="polaroid-caption">Hin Hin 2.0 ✕ Cute Cute Mui · Birthday Trip</div></div>`
+        : state.polaroids.map((p,i)=>`<div class="polaroid" style="transform:rotate(${i%2===0?'-1.2deg':'1.3deg'})"><img src="${p.dataUrl}" alt="${p.caption}" /><div class="polaroid-caption">${p.caption}</div><div style="font-size:11px;color:var(--ink-muted);margin-top:2px">${p.time}</div></div>`).join('');
+    }
+    function handlePolaroidUpload(ev) {
+      const f = ev.target.files && ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'), s = Math.min(1, 540 / img.width);
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.72);
+          openPromptDialog('📸 寫低拍立得標題', '幫呢張生日合照寫句紀念標題：', `Stage ${state.viewingStage} · 生日快樂 Hin Hin 2.0 🎂`, val => {
+            state.polaroids.unshift({ dataUrl, caption: (val||'').trim() || 'Birthday Escape Memory 💖', time: new Date().toLocaleString('zh-HK', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) });
+            if (state.polaroids.length > 8) state.polaroids.pop();
+            addFeed('影咗一張新拍立得合照 📸');
+            saveState(true); launchConfetti(45); showToast('📸 已貼入拍立得相簿！'); renderScrapbook();
+          });
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+    function sendWhatsAppReport() {
+      const s = STAGES_META[state.viewingStage], sc = ALL_GAME_IDS.filter(k => state.solved[k]).length;
+      const lines = [`🎂 [Hin Hin 2.0 生日任務進度卡]`, `📍 關卡：Stage ${s.id} (${s.stampLabel})`, `💎 Pieces：${state.pieces} ｜ 已破 ${sc}/18 試煉`];
+      if (currentDistMeters !== null) lines.push(`🧭 離下個目標：約 ${currentDistMeters} 米`);
+      if (currentPos) lines.push(`🗺️ 位置：https://maps.google.com/?q=${currentPos.lat.toFixed(5)},${currentPos.lng.toFixed(5)}`);
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ---------- GM MODAL CONTROLS ---------- */
+    function openGmModal(initialTab = null) {
+      document.getElementById('gm-modal').classList.add('open');
+      if (state.gmUnlocked) {
+        document.getElementById('gm-pin-gate').classList.add('hidden');
+        document.getElementById('gm-panel').classList.remove('hidden');
+        document.getElementById('gm-room-display').textContent = state.roomId;
+        if (initialTab) switchGmTab(initialTab);
+        renderGmMonitorUI();
+      } else {
+        document.getElementById('gm-pin-gate').classList.remove('hidden');
+        document.getElementById('gm-panel').classList.add('hidden');
+      }
+    }
+    function closeGmModal() { document.getElementById('gm-modal').classList.remove('open'); }
+    function verifyGmPin() {
+      const val = (document.getElementById('gm-pin-input').value || '').trim(), err = document.getElementById('gm-pin-err');
+      if (val === GM_PIN) {
+        state.gmUnlocked = true; state.gmRibbonVisible = true; saveState();
+        err.className = 'feedback-msg';
+        document.getElementById('gm-pin-gate').classList.add('hidden');
+        document.getElementById('gm-panel').classList.remove('hidden');
+        document.getElementById('gm-room-display').textContent = state.roomId;
+        mqtt.subscribe(topicPlayer());
+        renderAll(); renderGmMonitorUI();
+        showToast('🎀 歡迎 Cute Cute Mui 進入實時監控台！');
+      } else {
+        err.className = 'feedback-msg error'; err.textContent = '❌ PIN 碼唔啱呀！呢度只限 Cute Cute Mui 入場 🎀';
+      }
+    }
+    function switchGmTab(tab) {
+      ['monitor','review','answers'].forEach(t => {
+        document.getElementById(`gm-view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`gmt-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'monitor') renderGmMonitorUI();
+    }
+    function toggleGmReviewOff() { state.gmRibbonVisible = false; saveState(); renderAll(); }
+    function gmJumpStage(id) { if (state.unlockedStage < id) state.unlockedStage = id; state.viewingStage = id; saveState(true); renderAll(); switchTab('mission'); closeGmModal(); showToast(`🚀 已跳至 Stage ${id}`); }
+    function gmJumpNextStage() { gmJumpStage(Math.min(5, state.viewingStage + 1)); }
+    function gmSimulateGpsArrival() { const cp = activeCheckpointKey(); if (!cp) { showToast('✨ 此關已打卡或無鎖住嘅 GPS 點'); return; } triggerArrival(cp); }
+    function gmAddTestPieces(n) { state.pieces += n; saveState(true); renderAll(); launchConfetti(40); showToast(`💎 測試加咗 +${n} Pieces`); }
+    function gmResetAll() {
+      openConfirmDialog('🔄 一鍵清空測試紀錄', '確定清空全部 18 關進度、Pieces 同測試相片，變返全新 0 劇透遊戲俾 Hin Hin 2.0 正式開玩？', () => {
+        const rId = state.roomId;
+        state = initFreshDeck(cloneObj(DEFAULT_STATE));
+        state.roomId = rId;
+        saveState(true); renderAll(); closeGmModal();
+        showToast('✅ 已重置！而家係全新 0 劇透狀態！');
+      });
+    }
+    function dismissLoveBanner() { document.getElementById('love-banner').classList.remove('visible'); }
+
+    /* ---------- BOOT ---------- */
+    (function boot() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rm = params.get('room');
+        if (rm && /^[a-zA-Z0-9_-]{6,40}$/.test(rm)) { state.roomId = rm; saveState(); }
+        if (params.get('mode') === 'gm') setTimeout(() => openGmModal('monitor'), 350);
+      } catch (e) {}
+      if (isMonitorDevice()) {
+        const bar = document.getElementById('gps-auto-bar');
+        if (bar) bar.classList.add('hidden');
+      }
+      renderAll();
+      mqtt.subscribe(topicGm());
+      mqtt.subscribe(topicPlayer());
+      mqtt.connect();
+      if (!isMonitorDevice() && state.gpsAutoStart) startGpsTracking(false);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (!mqtt.connected) mqtt.connect();
+          publishTelemetry(true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
