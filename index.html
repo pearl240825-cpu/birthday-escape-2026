@@ -303,7 +303,7 @@
         <h1 class="hero-h1">Happy Birthday, Hin Hin 2.0! 🎉</h1>
         <p class="hero-sub">
           Cute Cute Mui 專設嘅<strong>「兩日一夜 · 18 關生日大逃脫」</strong>！<br/>
-          每一大關都有 <strong>3 個解謎與互動試煉</strong>，唔搭的士、唔睇地圖，儲 <strong>💎 Pieces</strong> 揭開驚喜！
+          每一大關都有 <strong>3 個解謎與互動試煉</strong>，唔准偷睇地圖劇透，儲 <strong>💎 Pieces</strong> 揭開兩日驚喜！
         </p>
         <div class="stamp-strip" id="stamp-strip"></div>
       </section>
@@ -364,7 +364,7 @@
         <div class="card-tag berry">🎵 旅途 BGM ＆ 規則手冊</div>
         <h2 class="stage-title">探險守則 & 林家謙歌單</h2>
         <div class="clue-list">
-          <div>🚫 <strong>零的士守則</strong>：全程港鐵、巴士、小巴加雙腳，享受山海小旅行！</div>
+          <div>🚕 <strong>神秘專車守則</strong>：17:00 喺烏溪沙站會合後由 Cute Cute Mui 叫的士同司機講秘密地址，Hin Hin 2.0 唔准偷睇司機導航呀！</div>
           <div>🙈 <strong>絕不劇透守則</strong>：到達前唔准偷睇 Google Maps 終點，跟住盲盒指引同距離雷達行！</div>
           <div>🧠 <strong>18 關魔鬼計謀守則</strong>：每一 Part 都有 3 個不同類型嘅解謎／小遊戲；買提示扣 2 Pieces！</div>
           <div>📡 <strong>自動雷達貼士</strong>：開始時按一次「開啟探險雷達」，全程會自動更新距離同自動向 Cute Cute Mui 報平安，唔使每次手動㩒掣！</div>
@@ -480,8 +480,8 @@
           <div class="clue-list"><div><strong>快速試玩指南：</strong>逐關跳入去試玩哂 18 個小遊戲、模擬 GPS 抵達同拆火漆信封！臨生日當日按下方「<strong>一鍵重置</strong>」就變返全新 0 劇透狀態！</div></div>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px">
             <button class="btn btn-soft btn-sm" onclick="gmJumpStage(0)">Stage 0 · 南昌出發</button>
-            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(1)">Stage 1 · 必嘉坊會合</button>
-            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(2)">Stage 2 · 鑽石山 & 92巴</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(1)">Stage 1 · 烏溪沙 17:00</button>
+            <button class="btn btn-soft btn-sm" onclick="gmJumpStage(2)">Stage 2 · 神秘的士車程</button>
             <button class="btn btn-soft btn-sm" onclick="gmJumpStage(3)">Stage 3 · WM Hotel</button>
             <button class="btn btn-soft btn-sm" onclick="gmJumpStage(4)">Stage 4 · Day 2 退房</button>
             <button class="btn btn-soft btn-sm" onclick="gmJumpStage(5)">Stage 5 · Sugar+ 晚餐</button>
@@ -497,11 +497,11 @@
         <div id="gm-view-answers" class="hidden">
           <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
             <div class="journal-card" style="margin:0;padding:10px"><strong>🚇 Stage 0（南昌站出發）</strong><br/>① 算式鎖：<code>43</code>（8+7×5）<br/>② 數列密室：<code>42</code>（n×(n+1)）<br/>③ 執喼記憶翻牌：配對 6 對卡片</div>
-            <div class="journal-card" style="margin:0;padding:10px"><strong>🤝 Stage 1（必嘉坊 Baker Circle｜GPS碼 <code>MUI101</code>）</strong><br/>① 林家謙邏輯陣：<strong>時光倒流一句話 → 某種老朋友 → 一人之境 → 神奇的糊塗魔藥</strong><br/>② 紅白牌推理：<code>369</code>（3+6+9=18, 9-3=6, 6=2×3）<br/>③ 林家謙快問快答：一人之境 / 邊一個發明了 ENCORE / 神奇的糊塗魔藥</div>
-            <div class="journal-card" style="margin:0;padding:10px"><strong>🚌 Stage 2（鑽石山轉 92 巴｜GPS碼 <code>MUI202</code>）</strong><br/>① 巴士號碼法則：<code>92</code>（十位 🍜+🍣，個位 🍲-🍣）<br/>② 3×3 蛋糕點燈：最佳 3 步 <strong>左上 → 右中 → 下中</strong><br/>③ 日料 Mastermind：<strong>🍜 🍲 🍣 🍵</strong></div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🤝 Stage 1（烏溪沙站 17:00 會合｜GPS碼 <code>MUI101</code>）</strong><br/>① 林家謙邏輯陣：<strong>時光倒流一句話 → 某種老朋友 → 一人之境 → 神奇的糊塗魔藥</strong><br/>② 紅白牌推理：<code>369</code>（3+6+9=18, 9-3=6, 6=2×3）<br/>③ 林家謙快問快答：一人之境 / 邊一個發明了 ENCORE / 神奇的糊塗魔藥</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🚕 Stage 2（烏溪沙 Call 的士往酒店｜唔喺 App 顯示地址）</strong><br/>① 神秘專車密碼鎖：<code>75</code>（十位 🍜+🍣=7，個位 🍲-🍣=5）<br/>② 3×3 蛋糕點燈：最佳 3 步 <strong>左上 → 右中 → 下中</strong><br/>③ 日料 Mastermind：<strong>🍜 🍲 🍣 🍵</strong></div>
             <div class="journal-card" style="margin:0;padding:10px"><strong>🌊 Stage 3（WM Hotel 西貢｜GPS碼 <code>MUI303</code>）</strong><br/>① 海景九宮魔方陣（和=15）：上中 <code>1</code>、左中 <code>3</code>、右中 <code>7</code>、下中 <code>9</code><br/>② 打邊爐神秤（含和牛共4樣=25）：<strong>🥩和牛(11) + 🦐鮮蝦(8) + 🥬娃娃菜(4) + 🍥鳴門卷(2)</strong><br/>③ 拉麵火候盲秒挑戰：於 3.50s–4.20s 之間撳撈麵</div>
             <div class="journal-card" style="margin:0;padding:10px"><strong>☀️ Stage 4（Day 2 · 12:00 Check-out）</strong><br/>① 真話謊言禮盒：<strong>💚 薄荷盒</strong>（只得星空盒講真話）<br/>② 壽司凱撒密碼（<code>UDPHQ</code> 退3格）：<code>RAMEN</code><br/>③ 情侶默契 3 題：全選最甜最啱你哋嘅選項！</div>
-            <div class="journal-card" style="margin:0;padding:10px"><strong>🕯️ Stage 5（18:00 銅鑼灣 Sugar+｜GPS碼 <code>MUI505</code>）</strong><br/>① 終極天秤方程：<code>3E</code>（3 個站、E 出口）<br/>② 3×3 最高分路徑：最高 <strong>27 分</strong>（路徑 <code>↓ ↓ → →</code>：3→6→4→9→5）<br/>③ 終極 4 位數金庫：<code>2967</code>（2日、1+8=9、12÷2=6、9-2=7）</div>
+            <div class="journal-card" style="margin:0;padding:10px"><strong>🕯️ Stage 5（18:00 銅鑼灣 Sugar+｜GPS碼 <code>MUI505</code>）</strong><br/>① 終極天秤方程：<code>3E</code>（3 個站、E 出口）<br/>② 3×3 最高分路徑：最高 <strong>27 分</strong>（路徑 <code>↓ ↓ → →</code>：3→6→4→9→5）<br/>③ 終極 4 位數金庫：<code>2965</code>（2日、1+8=9、12÷2=6、下午5點烏溪沙會合）</div>
             <div class="journal-card" style="margin:0;padding:10px;background:var(--gold-soft)"><strong>🎁 現場秘密加分碼（限用一次）：</strong> <code>RAMEN2</code> (+2💎) · <code>HOTPOT2</code> (+2💎) · <code>TERENCE3</code> (+3💎)</div>
           </div>
         </div>
@@ -546,16 +546,15 @@
 
     const CHECKPOINTS = {
       start: { name: '南昌站', lat: 22.32666, lng: 114.15340, radius: 220 },
-      stage1: { label: '神秘隊友會合點', revealedName: '必嘉坊 Baker Circle', lat: 22.30691, lng: 114.18468, radius: 180, gmCode: 'MUI101' },
-      stage2a: { label: '未知中轉巴士總站', revealedName: '鑽石山站 C2 巴士總站', lat: 22.34073, lng: 114.20188, radius: 210, gmCode: 'MUI202' },
+      stage1: { label: '烏溪沙站會合點（約 17:00）', revealedName: '烏溪沙站（約 17:00 會合）', lat: 22.42917, lng: 114.24389, radius: 220, gmCode: 'MUI101' },
       stage3: { label: '終極 Staycation 神秘座標', revealedName: SECRET.hotelName, lat: 22.38583, lng: 114.27588, radius: 150, gmCode: 'MUI303' },
       stage5: { label: '18:00 秘密慶功晚餐座標', revealedName: SECRET.dinnerPlace, lat: 22.28011, lng: 114.18686, radius: 130, gmCode: 'MUI505' }
     };
 
     const STAGES_META = [
       { id: 0, short: '出發', stamp: '🚇', stampLabel: '南昌啟程', games: ['g0_1', 'g0_2', 'g0_3'], labels: ['算式鎖', '數列密室', '記憶翻牌'] },
-      { id: 1, short: '會合', stamp: '🤝', stampLabel: '營救隊友', games: ['g1_1', 'g1_2', 'g1_3'], labels: ['家謙邏輯', '紅白牌局', '歌詞接龍'] },
-      { id: 2, short: '轉移', stamp: '🚌', stampLabel: '92號密令', games: ['g2_1', 'g2_2', 'g2_3'], labels: ['巴士法則', '蛋糕點燈', '日料密碼'] },
+      { id: 1, short: '烏溪沙', stamp: '🤝', stampLabel: '17:00會合', games: ['g1_1', 'g1_2', 'g1_3'], labels: ['家謙邏輯', '紅白牌局', '歌詞接龍'] },
+      { id: 2, short: '的士', stamp: '🚕', stampLabel: '神秘專車', games: ['g2_1', 'g2_2', 'g2_3'], labels: ['專車密碼', '蛋糕點燈', '日料密碼'] },
       { id: 3, short: '驚喜', stamp: '🌊', stampLabel: '海風揭曉', games: ['g3_1', 'g3_2', 'g3_3'], labels: ['九宮魔方', '邊爐神秤', '拉麵火候'] },
       { id: 4, short: 'Day 2', stamp: '⏰', stampLabel: '12點逃生', games: ['g4_1', 'g4_2', 'g4_3'], labels: ['真話禮盒', '壽司密碼', '默契考驗'] },
       { id: 5, short: '晚餐', stamp: '🕯️', stampLabel: '18:00大結局', games: ['g5_1', 'g5_2', 'g5_3'], labels: ['天秤方程', '迷宮極值', '終極金庫'] }
@@ -608,16 +607,16 @@
       { emoji:'🕹️', title:'市區夾公仔大作戰', desc:'提早出港島行街夾公仔／扭蛋，幫對方夾一隻生日吉祥物！' },
       { emoji:'🛍️', title:'神秘小店尋寶 30 分鐘', desc:'各自揀一份搞笑或者可愛生日小禮物送俾對方！' }
     ];
-    const PACKING_ITEMS = ['🪪 身份證（超重要，唔帶入唔到場！）','🩳 泳衣／替換靚衫＋過夜用品','👟 舒服好行波鞋（全程唔搭的士！）','🔋 外置充電器＋線（自動 GPS 必備）','🎧 耳機（搭車聽林家謙專用）','💖 一顆乖乖聽 Cute Cute Mui 指揮嘅心'];
+    const PACKING_ITEMS = ['🪪 身份證（超重要，唔帶入唔到場！）','🩳 泳衣／替換靚衫＋過夜用品','👟 舒服好行波鞋（兩日一夜行街睇海必備！）','🔋 外置充電器＋線（自動 GPS 必備）','🎧 耳機（搭車聽林家謙專用）','💖 一顆乖乖聽 Cute Cute Mui 指揮嘅心'];
     const CHECKOUT_ITEMS = ['🔑 兩張房卡準備交還','🔌 電話叉電線＆插蘇無漏喺床頭','🧴 護膚品／私人小物收齊','🎁 生日戰利品＆合照記憶滿滿','🤝 拖實 Cute Cute Mui 準備下午大冒險'];
 
-    const STORAGE_KEY = 'hinhin_bday_escape_v2';
+    const STORAGE_KEY = 'hinhin_bday_escape_v3';
     const DEFAULT_STATE = {
       unlockedStage: 0, viewingStage: 0, activeGameIdx: [0,0,0,0,0,0],
       pieces: 1, mistakes: 0, hintsUsed: {},
       solved: Object.fromEntries(ALL_GAME_IDS.map(k => [k, false])),
       attempts: Object.fromEntries(ALL_GAME_IDS.map(k => [k, 0])),
-      arrived: { stage1:false, stage2a:false, stage3:false, stage5:false },
+      arrived: { stage1:false, stage3:false, stage5:false },
       revealed: { stage3:false, stage5:false },
       packing: {}, checkout: {}, redeemed: [], usedBonus: [], polaroids: [],
       terenceSlots: [null,null,null,null], selectedSlot: 0,
@@ -946,7 +945,7 @@
       const det = document.getElementById('gm-live-detail');
       const feedEl = document.getElementById('gm-feed');
       if (!track || !det) return;
-      const stops = ['南昌','必嘉坊','鑽石山','WM酒店','Sugar+'];
+      const stops = ['南昌','烏溪沙','神秘的士','WM酒店','Sugar+'];
       const curIdx = !d ? 0 : d.stage <= 0 ? 0 : d.stage === 1 ? 1 : d.stage === 2 ? 2 : (d.stage === 3 || d.stage === 4) ? 3 : 4;
       track.innerHTML = stops.map((nm, i) => `
         <div class="rt-node ${i < curIdx ? 'done' : i === curIdx ? 'active' : ''}">
@@ -999,7 +998,7 @@
     function haversineMeters(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dLat=r(c-a),dLon=r(d-b);const h=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
     function bearingDegrees(a,b,c,d){const r=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;const y=Math.sin(r(d-b))*Math.cos(r(c)),x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b));return(deg(Math.atan2(y,x))+360)%360;}
     function compassCardinal(deg){return ['正北 N','東北 NE','正東 E','東南 SE','正南 S','西南 SW','正西 W','西北 NW'][Math.round(deg/45)%8];}
-    function activeCheckpointKey(){const s=state.viewingStage; if(s===1&&!state.arrived.stage1)return'stage1'; if(s===2&&!state.arrived.stage2a)return'stage2a'; if(s===3&&!state.arrived.stage3)return'stage3'; if(s===5&&!state.arrived.stage5)return'stage5'; return null;}
+    function activeCheckpointKey(){const s=state.viewingStage; if(s===1&&!state.arrived.stage1)return'stage1'; if(s===3&&!state.arrived.stage3)return'stage3'; if(s===5&&!state.arrived.stage5)return'stage5'; return null;}
 
     function startGpsTracking(userTapped = false) {
       if (!navigator.geolocation) {
@@ -1091,7 +1090,7 @@
     function isStageCleared(stageId) {
       if (stageId === 0) return isStageGamesCleared(0);
       if (stageId === 1) return state.arrived.stage1 && isStageGamesCleared(1);
-      if (stageId === 2) return state.arrived.stage2a && isStageGamesCleared(2);
+      if (stageId === 2) return isStageGamesCleared(2);
       if (stageId === 3) return state.arrived.stage3 && state.revealed.stage3 && isStageGamesCleared(3);
       if (stageId === 4) return isStageGamesCleared(4);
       if (stageId === 5) return state.arrived.stage5 && state.revealed.stage5 && isStageGamesCleared(5);
@@ -1300,15 +1299,15 @@
       return `
         <article class="journal-card">
           <div class="card-tag">📍 Stage 0 · 起點：南昌港鐵站</div>
-          <h2 class="stage-title">起床密令：開啟生日大逃脫</h2>
-          <p class="stage-story">早安 <strong>Hin Hin 2.0</strong>！完成下面 <strong>3 個出發熱身試煉</strong>，就會解鎖唔劇透執喼清單同第一程搭車密令！</p>
+          <h2 class="stage-title">出發密令：開啟生日大逃脫</h2>
+          <p class="stage-story">生日快樂 <strong>Hin Hin 2.0</strong>！完成下面 <strong>3 個出發熱身試煉</strong>，就會解鎖唔劇透執喼清單同第一程搭車密令！</p>
           ${renderGameStepper(0)}
           ${gameHtml}
           ${doneAll ? `
             <div style="margin-top:12px">
               <div style="font-size:14px;font-weight:900;margin-bottom:5px">🎒 唔劇透執喼 Check-list</div>
               <div class="check-list">${PACKING_ITEMS.map((item,i)=>`<div class="check-item ${state.packing[i]?'checked':''}" onclick="toggleCheck('packing',${i})"><span>${state.packing[i]?'✅':'⬜'}</span><span>${item}</span></div>`).join('')}</div>
-              <button class="btn btn-mint btn-full" onclick="goNextFrom(0)">🚇 執齊行李！出發 Stage 1 營救隊友 →</button>
+              <button class="btn btn-mint btn-full" onclick="goNextFrom(0)">🚇 執齊行李！出發 Stage 1 往烏溪沙站會合 →</button>
             </div>` : ''}
         </article>`;
     }
@@ -1334,7 +1333,7 @@
       }
     }
 
-    /* ---------- STAGE 1 (GPS Baker Circle + 3 Games: Terence Logic, 369 Cards, Terence Quiz) ---------- */
+    /* ---------- STAGE 1 (GPS Wu Kai Sha 17:00 + 3 Games: Terence Logic, 369 Cards, Terence Quiz) ---------- */
     function buildStage1() {
       const arrived = state.arrived.stage1, slot = state.activeGameIdx[1] || 0;
       let gameHtml = '';
@@ -1385,20 +1384,21 @@
       }
       return `
         <article class="journal-card">
-          <div class="card-tag">🤝 Stage 1 · 營救神秘隊友</div>
-          <h2 class="stage-title">南昌站 ➔ 搵到 Cute Cute Mui 會合！</h2>
+          <div class="card-tag">🤝 Stage 1 · 約 17:00 烏溪沙站會合</div>
+          <h2 class="stage-title">南昌站 ➔ 烏溪沙站會合 Cute Cute Mui！</h2>
           <div class="transit-box">
-            <div class="transit-title">🚇 盲盒公共交通指引（零的士！）</div>
+            <div class="transit-title">🚇 屯馬綫直達指引（建議約 16:10 由南昌站出發）</div>
             <ol class="transit-steps">
               <li>喺<strong>南昌港鐵站</strong>搭<strong>啡色線（屯馬綫）往烏溪沙方向</strong>。</li>
-              <li>數 <strong>4 個站</strong>落車行 <strong>B1 出口</strong>（或數 3 個站行 B1 出口），跟住雷達去會合！</li>
+              <li>全程免轉車直達<strong>終點站：烏溪沙站</strong>（共 18 個站，車程約 36–40 分鐘）。</li>
+              <li>約 <strong>17:00</strong> 抵達烏溪沙站（可往 <strong>B 出口</strong> 公共運輸交匯處方向）同 <strong>Cute Cute Mui</strong> 會合！</li>
             </ol>
-            <div class="no-taxi-note">🎧 車程可以一邊搭車一邊挑戰下面 3 個試煉！</div>
+            <div class="no-taxi-note">🎧 38 分鐘直達車程啱哂聽林家謙，一路搭車一路破晒下面 3 個試煉！</div>
           </div>
-          ${arrived ? `<div class="puzzle-solved-banner" style="margin-bottom:12px">📍 GPS 自動打卡成功！已抵達 <strong>${CHECKPOINTS.stage1.revealedName}</strong>！記得去「📸 拍立得」同 Cute Cute Mui 影張會合合照！</div>` : renderRadarBlock('stage1', '去到 Cute Cute Mui 屋企附近自動解鎖打卡！')}
+          ${arrived ? `<div class="puzzle-solved-banner" style="margin-bottom:12px">📍 GPS 自動打卡成功！已抵達 <strong>${CHECKPOINTS.stage1.revealedName}</strong>！快啲同 Cute Cute Mui 喺「📸 拍立得」影張會合合照！</div>` : renderRadarBlock('stage1', '搭屯馬綫到達烏溪沙站附近自動解鎖打卡！')}
           ${renderGameStepper(1)}
           ${gameHtml}
-          ${isStageCleared(1) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(1)">🚀 會合＋3 關全破！解鎖 Stage 2 神秘轉移 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成「GPS 打卡」＋「全部 3 個試煉」解鎖下一關！</div>`}
+          ${isStageCleared(1) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(1)">🚕 會合＋3 關全破！上神秘的士進入 Stage 2 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成「烏溪沙站 GPS 打卡」＋「全部 3 個試煉」解鎖下一關！</div>`}
         </article>`;
     }
 
@@ -1406,22 +1406,22 @@
     function pickTerenceSong(sid){const p=state.terenceSlots.indexOf(sid);if(p!==-1)state.terenceSlots[p]=null;state.terenceSlots[state.selectedSlot]=sid;const ne=state.terenceSlots.findIndex(x=>x===null);if(ne!==-1)state.selectedSlot=ne;saveState();renderCurrentStage();}
     function submitG1_1(){const fb=document.getElementById('g1_1-fb');if(state.terenceSlots.some(x=>x===null)){fb.className='feedback-msg error';fb.textContent='⚠️ 請放滿全部 4 格歌曲先！';return;}state.attempts.g1_1++;if(TERENCE_SOLUTION.every((v,i)=>state.terenceSlots[i]===v)){completeGame('g1_1',state.attempts.g1_1<=2?2:1,'林家謙曲目邏輯陣');}else{state.mistakes++;saveState(true);fb.className='feedback-msg error';fb.textContent=`❌ 仲有線索未符合呀！（第 ${state.attempts.g1_1} 次嘗試）`;}}
 
-    /* ---------- STAGE 2 (GPS Diamond Hill + 3 Games: Bus 92 Cipher, 3x3 Lights Out, Mastermind) ---------- */
+    /* ---------- STAGE 2 (Wu Kai Sha Secret Taxi Ride + 3 Games: Taxi Code 75, 3x3 Lights Out, Mastermind) ---------- */
     function buildStage2() {
-      const arrived = state.arrived.stage2a, slot = state.activeGameIdx[2] || 0;
+      const slot = state.activeGameIdx[2] || 0;
       let gameHtml = '';
       if (slot === 0) {
         gameHtml = `
           <div class="puzzle-box">
-            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 巴士號碼法則</span><span class="puzzle-reward">最高 +2 💎</span></div>
-            <div style="font-size:13px;color:var(--ink-soft)">搵出 4 組食貨密碼轉成 2 位數嘅法則，破譯你要搭嘅 <strong>雙層巴士號碼</strong>！</div>
+            <div class="puzzle-head"><span class="puzzle-badge">🧠 試煉 ① · 神秘專車密碼鎖</span><span class="puzzle-reward">最高 +2 💎</span></div>
+            <div style="font-size:13px;color:var(--ink-soft)">搵出 4 組食貨密碼轉成 2 位數嘅法則，啟動你哋嘅 <strong>神秘的士車程任務鎖</strong>！</div>
             <div class="eq-board" style="font-size:14.5px">
               <div>🍜2 · 🍣3 · 🍲4 ⟹ <strong>51</strong> &nbsp;|&nbsp; 🍜4 · 🍣2 · 🍲7 ⟹ <strong>65</strong></div>
               <div>🍜1 · 🍣6 · 🍲9 ⟹ <strong>73</strong> &nbsp;|&nbsp; 🍜5 · 🍣3 · 🍲7 ⟹ <strong>84</strong></div>
-              <div class="eq-final">🍜 3 · 🍣 6 · 🍲 8 ⟹ ❓❓</div>
+              <div class="eq-final">🍜 3 · 🍣 4 · 🍲 9 ⟹ ❓❓</div>
             </div>
-            ${state.solved.g2_1 ? `<div class="puzzle-solved-banner">🚌 破譯成功！搭 <strong>KMB 92 號雙層巴士</strong>（坐上層睇山海風景，<strong>搭到總站落車</strong>）！車程上玩埋試煉 ② 同 ③！</div>${nextTrialBtn(2,0)}` : `
-              <div class="input-row"><input id="g2_1-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 2 位數巴士號碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g2_1','92','巴士號碼法則')">破譯</button></div>
+            ${state.solved.g2_1 ? `<div class="puzzle-solved-banner">🚕 專車任務鎖已啟動！答案係 <strong>75</strong>（3+4=7，9-4=5）！車程大約 12–15 分鐘，快啲挑戰埋試煉 ② 同 ③！</div>${nextTrialBtn(2,0)}` : `
+              <div class="input-row"><input id="g2_1-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 2 位數車程密碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g2_1','75','神秘專車密碼鎖')">破譯</button></div>
               ${hintFooter('g2_1','十位數係前面兩個相加（🍜+🍣），個位數係後面兩個相減（🍲-🍣）！')}
             `}
           </div>`;
@@ -1461,20 +1461,19 @@
       }
       return `
         <article class="journal-card">
-          <div class="card-tag sky">🚌 Stage 2 · 神秘轉移大行動</div>
-          <h2 class="stage-title">盲盒交通：中轉站 ➔ 雙層巴士燒腦戰</h2>
+          <div class="card-tag sky">🚕 Stage 2 · 神秘的士突擊車程</div>
+          <h2 class="stage-title">烏溪沙站 ➔ 未知終點（車程 3 大燒腦戰）</h2>
           <div class="transit-box">
-            <div class="transit-title">🚇 前往未知中轉站（零的士、唔劇透！）</div>
+            <div class="transit-title">🚕 神秘專車守則（地址完全保密！）</div>
             <ol class="transit-steps">
-              <li>由必嘉坊行約 5 分鐘到最近港鐵站（<strong>何文田站</strong>）。</li>
-              <li>搭<strong>啡色線（屯馬綫）往烏溪沙方向</strong>，<strong>數 4 個站落車</strong>行 <strong>C2 出口</strong> 去巴士總站！</li>
-              <li>破譯試煉 ① 拎出神秘雙層巴士號碼，上車搭到<strong>總站</strong>！</li>
+              <li>喺<strong>烏溪沙站</strong>同 Cute Cute Mui 會合後一齊<strong>Call 的士出發</strong>（車程約 12–15 分鐘）。</li>
+              <li>目的地交俾 <strong>Cute Cute Mui 親自同司機講</strong> — 本 App 唔會顯示酒店地址，Hin Hin 2.0 亦<strong>唔准偷睇司機導航</strong>！</li>
+              <li>戴耳機聽林家謙，喺車程內破晒下面 <strong>3 個試煉</strong>，解鎖 Stage 3 海風終極抵達雷達！</li>
             </ol>
           </div>
-          ${arrived ? `<div class="puzzle-solved-banner" style="margin-bottom:12px">📍 中轉巴士總站打卡成功！${state.solved.g2_1 ? '立即搭 <strong>92 號巴士</strong>上層出發！' : '快啲解開試煉 ① 睇搭幾號車！'}</div>` : renderRadarBlock('stage2a', '行到 C2 出口巴士總站附近就會自動解鎖！')}
           ${renderGameStepper(2)}
           ${gameHtml}
-          ${isStageCleared(2) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(2)">🌊 3 關全破！開啟 Stage 3 海風終極雷達 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">完成中轉站打卡＋巴士 3 大試煉，解鎖 Stage 3 終極 Staycation！</div>`}
+          ${isStageCleared(2) ? `<button class="btn btn-mint btn-full" onclick="goNextFrom(2)">🌊 3 關全破！開啟 Stage 3 神秘抵達雷達 →</button>` : `<div style="font-size:12px;text-align:center;color:var(--ink-muted)">喺的士車程完成全部 3 大試煉，立即解鎖 Stage 3 終極 Staycation！</div>`}
         </article>`;
     }
     function toggleCandle(idx){if(state.solved.g2_2)return;const r=Math.floor(idx/3),c=idx%3,t=[idx];if(r>0)t.push((r-1)*3+c);if(r<2)t.push((r+1)*3+c);if(c>0)t.push(r*3+c-1);if(c<2)t.push(r*3+c+1);t.forEach(i=>{state.lights[i]=state.lights[i]?0:1;});state.lightsMoves++;if(state.lights.every(x=>x===1)){completeGame('g2_2',state.lightsMoves<=5?2:1,'蛋糕點燈矩陣');}else{saveState();renderCurrentStage();}}
@@ -1560,10 +1559,10 @@
       return `
         <article class="journal-card">
           <div class="card-tag mint">🌊 Stage 3 · 終極 Staycation 揭曉</div>
-          <h2 class="stage-title">${revealed ? '驚喜揭曉！Welcome to Staycation!' : arrived ? '你已經企喺驚喜門口啦！' : '最後 400 米：跟住海風雷達行！'}</h2>
+          <h2 class="stage-title">${revealed ? '驚喜揭曉！Welcome to Staycation!' : arrived ? '你已經企喺驚喜門口啦！' : '神秘專車接近中：距離雷達倒數！'}</h2>
           ${!arrived ? `
-            <p class="stage-story">92 號巴士落總站後，<strong>唔准睇地圖</strong>！跟住海風距離雷達沿住海旁行約 4–5 分鐘，到達門口自動解鎖！</p>
-            ${renderRadarBlock('stage3', '行到神秘酒店門口就會觸發煙花揭曉！')}
+            <p class="stage-story">的士就快駛到神秘終點啦！<strong>唔准偷睇地圖或司機導航</strong>，望住下面嘅海風距離雷達一路倒數，到達酒店落客區即自動觸發煙花解鎖！</p>
+            ${renderRadarBlock('stage3', '的士駛到神秘酒店門口就會觸發煙花揭曉！')}
           ` : !revealed ? `
             <div class="envelope-seal" onclick="openMysteryEnvelope('stage3')" role="button" tabindex="0">
               <div class="wax-btn">💌</div>
@@ -1741,7 +1740,7 @@
       }, 80);
     }
 
-    /* ---------- STAGE 5 (18:00 Sugar+ Finale + 3 Games: 3E Cipher, 3x3 Max Path 27, 2967 Vault) ---------- */
+    /* ---------- STAGE 5 (18:00 Sugar+ Finale + 3 Games: 3E Cipher, 3x3 Max Path 27, 2965 Vault) ---------- */
     function buildStage5() {
       const arrived = state.arrived.stage5, revealed = state.revealed.stage5, slot = state.activeGameIdx[5] || 0;
       const solvedTotal = ALL_GAME_IDS.filter(k => state.solved[k]).length;
@@ -1791,11 +1790,11 @@
               <div>🔐 <strong>D1</strong> ＝ 今次 Staycation 嘅總日數</div>
               <div>🔐 <strong>D2</strong> ＝ 晚餐時間 18:00 嘅 1 同 8 相加</div>
               <div>🔐 <strong>D3</strong> ＝ 退房時間 12 點除以 D1</div>
-              <div>🔐 <strong>D4</strong> ＝ 琴日搭嘅神秘雙層巴士（92 號）兩個數字相減</div>
+              <div>🔐 <strong>D4</strong> ＝ 琴日約喺烏溪沙站會合嘅時間（下午幾點？）</div>
             </div>
-            ${state.solved.g5_3 ? `<div class="puzzle-solved-banner">✅ 終極金庫解鎖！<strong>2 · 9 · 6 · 7</strong>！準備好拆開 18:00 生日慶功宴！</div>${nextTrialBtn(5,2)}` : `
-              <div class="input-row"><input id="g5_3-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 4 位數密碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g5_3','2967','終極4位數金庫')">開金庫</button></div>
-              ${hintFooter('g5_3','D1=2、D2=1+8=9、D3=12÷2=6、D4=9-2=7！')}
+            ${state.solved.g5_3 ? `<div class="puzzle-solved-banner">✅ 終極金庫解鎖！<strong>2 · 9 · 6 · 5</strong>！準備好拆開 18:00 生日慶功宴！</div>${nextTrialBtn(5,2)}` : `
+              <div class="input-row"><input id="g5_3-in" type="number" inputmode="numeric" class="text-input" placeholder="輸入 4 位數密碼..." /><button class="btn btn-primary" onclick="checkSimpleAns('g5_3','2965','終極4位數金庫')">開金庫</button></div>
+              ${hintFooter('g5_3','D1=2、D2=1+8=9、D3=12÷2=6、D4=5（下午 5 點喺烏溪沙會合）！')}
             `}
           </div>`;
       }
